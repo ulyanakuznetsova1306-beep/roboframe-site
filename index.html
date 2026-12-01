@@ -46,7 +46,7 @@ a{color:inherit}
 .mut{color:var(--steel)} .dark .mut,.night .mut{color:var(--mute)}
 .btn{display:inline-flex;align-items:center;min-height:3rem;padding:.8rem 1.6rem;font:700 1rem var(--sans);text-decoration:none;border:0;cursor:pointer;background:var(--signal);color:var(--graphite);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:none;color:inherit;border:1px solid var(--steel)}
+.btn.ghost{background:none;color:inherit;border:1px solid var(--mute)}
 .btn.ink{background:var(--graphite);color:var(--white)}
 .row{display:flex;flex-wrap:wrap;gap:.75rem}
 .split{display:flex;flex-wrap:wrap;gap:2.5rem}
@@ -69,15 +69,30 @@ nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-left:auto;font-weight:500;fo
 nav a{text-decoration:none;padding:.7rem 0;border-bottom:2px solid transparent}
 nav a[aria-current="page"]{border-bottom-color:var(--signal)}
 nav a:hover{border-bottom-color:var(--steel)}
-@media (max-width:40rem){header{position:static}header .btn{display:none}nav{margin-left:0;gap:0 1.1rem;font-size:.9rem}}
+.burger{order:3;display:none;width:2.75rem;height:2.75rem;border:1px solid var(--mute);background:none;color:var(--white);cursor:pointer;padding:0;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:1.15rem;height:2px;background:currentColor;position:relative;content:""}
+.burger span::before{position:absolute;top:-.38rem}.burger span::after{position:absolute;top:.38rem}
+.logo .mini{display:none}
+@media (max-width:56rem){
+  header .in{flex-wrap:wrap;gap:.5rem .75rem;padding-block:.5rem}
+  .logo{margin-right:auto;min-width:0}
+  .logo img{height:1.5rem}
+  header .btn{min-height:2.75rem;padding:.5rem 1rem;font-size:.92rem}
+  .burger{display:inline-flex}
+  nav#mainnav{display:none;order:9;flex-basis:100%;flex-direction:column;margin:0;padding-bottom:.5rem;font-size:1rem}
+  header.open nav#mainnav{display:flex}
+  nav#mainnav a{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  nav#mainnav a[aria-current="page"]{border-bottom-color:var(--signal)}
+}
+@media (max-width:30rem){.logo .full{display:none}.logo .mini{display:block;height:2.4rem}}
 /* первый экран */
 .hero .wrap{padding-block:4.5rem 3.5rem}
 .hero .split{align-items:center}
-.scene{background:#081018;border:1px solid #1C3040;display:flex;flex-direction:column}
-.scene svg{display:block;width:100%;height:auto}
-.scene .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.7rem 1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;border-top:1px solid #1C3040;color:var(--mute)}
-.scene .bar b{color:var(--signal);font-weight:500}
-#tool{filter:drop-shadow(0 0 10px var(--signal))}
+.frame{aspect-ratio:3/2;background:var(--signal);padding:3px;--c:1.75rem;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.frame>div{height:100%;background:#081018;--c:1.68rem;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;text-align:center;padding:1.5rem}
+.frame i{display:block;width:42%;height:4px;background:var(--concrete)}
+.frame small{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--mute)}
+.h3{font-size:1.3rem;line-height:1.2}
 .plates{max-width:75rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr))}
 .plates>*{padding:1.6rem max(1.25rem,env(safe-area-inset-right,0px)) 1.6rem max(1.25rem,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:.4rem}
 /* шаги */
@@ -126,13 +141,14 @@ footer nav{margin:0}
 <body>
 <header>
   <div class="in">
-    <a class="logo" href="#glavnaya"><img src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм" width="283" height="30"></a>
-    <nav aria-label="Основное меню">
+    <a class="logo" href="#glavnaya"><img class="full" src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм" width="283" height="30"><img class="mini" src="brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg" alt="Робофрейм" width="39" height="38"></a>
+    <nav id="mainnav" aria-label="Основное меню">
       <a href="#glavnaya" data-nav="glavnaya">Главная</a>
       <a href="#zastroyshchikam" data-nav="zastroyshchikam">Застройщикам</a>
       <a href="#tehnologiya" data-nav="tehnologiya">Технология</a>
       <a href="#kariera" data-nav="kariera">Карьера</a>
     </nav>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainnav"><span></span></button>
     <button class="btn" type="button" data-scroll="zayavka">Рассчитать объект</button>
   </div>
 </header>
@@ -145,39 +161,22 @@ footer nav{margin:0}
     <div class="wrap">
       <div class="split">
         <div style="flex:1.1 1 24rem;gap:1.5rem">
-          <span class="lab" id="hl">Роботизированный подрядчик · Москва и область</span>
           <h1 id="hh">Отделку выполняют роботы. За результат отвечаем мы</h1>
-          <p class="lead" id="hp">Вы принимаете объём работ по акту, а не арендуете технику. Стартовая операция — окраска стен.</p>
+          <p class="lead" id="hp">Вы принимаете объём работ по акту, а не арендуете технику. Стартовая операция — окраска стен. Работаем в Москве и области.</p>
           <div class="row"><button class="btn" type="button" data-scroll="zayavka">Рассчитать объект</button><button class="btn ghost" type="button" data-scroll="shagi">Как это работает</button></div>
         </div>
-        <div class="scene" style="gap:0">
-          <svg viewBox="0 0 600 392" role="img" aria-label="Демонстрация: рука робота ведёт инструмент вверх по стене и окрашивает её">
-            <rect x="372" y="20" width="228" height="342" fill="#13232F"/>
-            <g stroke="#1F3444" stroke-width="1"><path d="M372 77H600M372 134H600M372 191H600M372 248H600M372 305H600M448 20V362M524 20V362"/></g>
-            <rect id="paint" x="375" y="330" width="225" height="32" fill="#E6F0F5"/>
-            <path d="M372 14V362" stroke="#FFFFFF" stroke-width="6"/>
-            <path d="M0 362H600" stroke="#2A4152" stroke-width="2"/>
-            <rect x="118" y="338" width="144" height="24" fill="#FFFFFF"/>
-            <circle cx="146" cy="368" r="11" fill="#4A6274"/><circle cx="234" cy="368" r="11" fill="#4A6274"/>
-            <line id="l1" x1="190" y1="338" x2="250" y2="190" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
-            <line id="l2" x1="250" y1="190" x2="356" y2="250" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-            <circle id="jt" cx="250" cy="190" r="7" fill="#0E1A25"/>
-            <circle cx="190" cy="338" r="8" fill="#0E1A25"/>
-            <rect id="tool" x="350" y="238" width="22" height="24" style="fill:var(--signal)"/>
-          </svg>
-          <div class="bar"><span>ДЕМО · МЕСТО ДЛЯ ВИДЕО С ОБЪЕКТА</span><span>ОКРАШЕНО <b id="pct">0 %</b></span></div>
-        </div>
+        <div class="frame"><div><span class="lab">[ВИДЕО С ОБЪЕКТА]</span><i></i><small>10–15 секунд, без звука</small></div></div>
       </div>
     </div>
     <div class="plates">
-      <div class="sig" style="color:var(--graphite)"><span class="lab">Работаем сейчас</span><h3>Окраска стен</h3><p>[N] м² окрашено · [N] объектов · [N] роботов</p></div>
-      <div style="background:var(--ink2)"><span class="lab">На подходе</span><h3>Шпаклевание и шлифование</h3><p class="mut">Запускаем по мере проверки технологии на объектах.</p></div>
-      <div class="white" style="color:var(--graphite)"><span class="lab" style="color:var(--steel)">Пилоты</span><h3>Ищем партнёров</h3><p><a href="#zastroyshchikam" style="font-weight:700">Условия для первых объектов →</a></p></div>
+      <div class="sig" style="color:var(--graphite)"><span class="lab">Работаем сейчас</span><h2 class="h3">Окраска стен</h2><p>[N] м² окрашено · [N] объектов · [N] роботов</p></div>
+      <div style="background:var(--ink2)"><span class="lab">На подходе</span><h2 class="h3">Шпаклевание и шлифование</h2><p class="mut">Запускаем по мере проверки технологии на объектах.</p></div>
+      <div class="white" style="color:var(--graphite)"><span class="lab" style="color:var(--steel)">Пилоты</span><h2 class="h3">Ищем партнёров</h2><p><a href="#zastroyshchikam" style="font-weight:700">Условия для первых объектов →</a></p></div>
     </div>
   </section>
 
   <section class="band light"><div class="wrap"><div class="split">
-    <div><span class="lab">Застройщикам и генподрядчикам</span><h2>Обычный субподряд. Только работают роботы</h2><p class="lead">Тот же договор, те же этапы и та же приёмка, что с любым отделочным подрядчиком. Технику, операторов и инженеров привозим мы.</p><div><a class="more" href="#zastroyshchikam">Подробнее об условиях →</a></div></div>
+    <div><h2>Обычный субподряд. Только работают роботы</h2><p class="lead">Тот же договор, те же этапы и та же приёмка, что с любым отделочным подрядчиком. Технику, операторов и инженеров привозим мы.</p><div><a class="more" href="#zastroyshchikam">Подробнее об условиях →</a></div></div>
     <div style="gap:.75rem">
       <div class="card"><div class="tick"><div><h3>Не нужно покупать робота</h3><p class="mut">Вы платите за принятые квадратные метры.</p></div></div></div>
       <div class="card"><div class="tick"><div><h3>Не нужно арендовать технику</h3><p class="mut">Никаких машино-смен и простоев за ваш счёт.</p></div></div></div>
@@ -199,8 +198,8 @@ footer nav{margin:0}
     <div class="head"><h2>Робот, софт и люди</h2><a class="more" href="#tehnologiya">Подробнее о технологии →</a></div>
     <div class="grid">
       <div class="card media"><div class="ph">[ФОТО РОБОТА НА ЭТАЖЕ]</div><div class="tx"><span class="lab">RF-[номер]</span><h3>Робот-маляр</h3><p class="mut">Промышленный манипулятор на мобильной платформе.</p></div></div>
-      <div class="card media"><div class="ph">[ЭКРАН ПРОГРАММЫ]</div><div class="tx"><span class="lab">ПО</span><h3>Цифровая модель этажа</h3><p class="mut">Строит маршрут по планировке и ведёт журнал работ.</p></div></div>
-      <div class="card media"><div class="ph">[ФОТО ОПЕРАТОРА]</div><div class="tx"><span class="lab">Команда</span><h3>Операторы и инженеры</h3><p class="mut">Наш оператор на каждом объекте, инженеры на связи всю смену.</p></div></div>
+      <div class="card media"><div class="ph">[ЭКРАН ПРОГРАММЫ]</div><div class="tx"><h3>Цифровая модель этажа</h3><p class="mut">Строит маршрут по планировке и ведёт журнал работ.</p></div></div>
+      <div class="card media"><div class="ph">[ФОТО ОПЕРАТОРА]</div><div class="tx"><h3>Операторы и инженеры</h3><p class="mut">Наш оператор на каждом объекте, инженеры на связи всю смену.</p></div></div>
     </div>
   </div></section>
 
@@ -209,7 +208,7 @@ footer nav{margin:0}
     <div class="grid">
       <div class="card media"><div class="ph" style="background:var(--ink2)">[ВИДЕО С ОБЪЕКТА]</div><div class="tx"><span class="lab">Жилой комплекс · [город]</span><h3>[Название ЖК]</h3><p class="mut">Окраска стен, [N] м², для [застройщик].</p><span class="st">ПРИНЯТО</span></div></div>
       <div class="card media"><div class="ph" style="background:var(--ink2)">[ВИДЕО С ОБЪЕКТА]</div><div class="tx"><span class="lab">Жилой комплекс · [город]</span><h3>[Название ЖК]</h3><p class="mut">Окраска стен, [N] м², для [застройщик].</p><span class="st w">В РАБОТЕ</span></div></div>
-      <div class="card" style="background:var(--graphite);color:var(--white);justify-content:space-between;gap:1.5rem;min-height:19rem"><span class="lab" style="color:var(--mute)">Следующий объект</span><h3 style="font-size:1.8rem">Здесь может быть ваш этаж</h3><div><button class="btn" type="button" data-scroll="zayavka">Обсудить пилот</button></div></div>
+      <div class="card" style="background:var(--graphite);color:var(--white);justify-content:space-between;gap:1.5rem;min-height:19rem"><h3 style="font-size:1.8rem">Здесь может быть ваш этаж</h3><div><button class="btn" type="button" data-scroll="zayavka">Обсудить пилот</button></div></div>
     </div>
     <div class="row lab" style="gap:.75rem 2rem;border-top:1px solid var(--rule);padding-top:1.5rem"><span>С нами работают:</span><span>[логотип]</span><span>[логотип]</span><span>[логотип]</span></div>
   </div></section>
@@ -224,7 +223,7 @@ footer nav{margin:0}
   </div></section>
 
   <section class="band sig"><div class="wrap" style="padding-block:4rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
-    <div style="flex:1 1 24rem;display:flex;flex-direction:column;gap:.5rem"><span class="lab">Карьера</span><h2>Оператор строительного робота</h2><p style="font-size:1.05rem">Опыт в стройке не нужен, обучаем сами.</p></div>
+    <div style="flex:1 1 24rem;display:flex;flex-direction:column;gap:.5rem"><h2>Оператор строительного робота</h2><p style="font-size:1.05rem">Опыт в стройке не нужен, обучаем сами.</p></div>
     <a class="btn ink" href="#kariera">Про работу оператора</a>
   </div></section>
 </div>
@@ -232,7 +231,6 @@ footer nav{margin:0}
 <!-- ЗАСТРОЙЩИКАМ -->
 <div class="view" data-view="zastroyshchikam" hidden>
   <section class="band night hero"><div class="wrap">
-    <span class="lab">Застройщикам и генподрядчикам</span>
     <h1 style="max-width:56rem">Дополнительная мощность по отделке — в формате субподряда</h1>
     <p class="lead">Маляров не хватает, сроки сдачи не двигаются. Мы приходим на объект как подрядчик со своей техникой и командой и сдаём окраску по акту.</p>
     <div class="row"><button class="btn" type="button" data-scroll="zayavka">Рассчитать объект</button></div>
@@ -291,7 +289,6 @@ footer nav{margin:0}
 <!-- ТЕХНОЛОГИЯ -->
 <div class="view" data-view="tehnologiya" hidden>
   <section class="band night hero"><div class="wrap">
-    <span class="lab">Технология</span>
     <h1 style="max-width:54rem">Техника, которая работает на настоящей стройке</h1>
     <p class="lead">Промышленный робот, программа, которая знает каждый этаж, и люди, которые отвечают за результат.</p>
   </div></section>
@@ -330,7 +327,6 @@ footer nav{margin:0}
 <!-- КАРЬЕРА -->
 <div class="view" data-view="kariera" hidden>
   <section class="band night hero"><div class="wrap">
-    <span class="lab">Карьера</span>
     <h1 style="max-width:52rem">Оператор строительного робота</h1>
     <p class="lead">Физическая работа на стройке рядом с техникой. Опыт в строительстве не нужен: обучаем сами и платим за обучение. [Уточнить условия.]</p>
     <div class="row"><button class="btn" type="button" data-scroll="zayavka">Откликнуться</button></div>
@@ -419,6 +415,12 @@ footer nav{margin:0}
     if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   });
 
+  var hd=document.querySelector('header'),bg=document.getElementById('burger');
+  function menu(on){hd.classList.toggle('open',on);bg.setAttribute('aria-expanded',String(on));}
+  bg.addEventListener('click',function(){menu(!hd.classList.contains('open'));});
+  document.getElementById('mainnav').addEventListener('click',function(e){if(e.target.closest('a'))menu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false);});
+
   var form=document.getElementById('lead'),sent=document.getElementById('sent'),err=document.getElementById('err');
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -427,32 +429,6 @@ footer nav{margin:0}
     if(!ok)(form.name.value.trim()?form.phone:form.name).focus();
   });
 
-  /* сцена: рука ведёт инструмент вверх по стене */
-  var B={x:190,y:338},L1=165,L2=175,TX=361;
-  var l1=document.getElementById('l1'),l2=document.getElementById('l2'),jt=document.getElementById('jt'),
-      tool=document.getElementById('tool'),paint=document.getElementById('paint'),pct=document.getElementById('pct');
-  function pose(ty){
-    var dx=TX-B.x,dy=ty-B.y,d=Math.min(Math.hypot(dx,dy),L1+L2-1),a=Math.atan2(dy,dx);
-    var c=(L1*L1+d*d-L2*L2)/(2*L1*d),ea=a-Math.acos(Math.max(-1,Math.min(1,c)));
-    var ex=B.x+L1*Math.cos(ea),ey=B.y+L1*Math.sin(ea);
-    l1.setAttribute('x2',ex);l1.setAttribute('y2',ey);
-    l2.setAttribute('x1',ex);l2.setAttribute('y1',ey);l2.setAttribute('x2',TX-4);l2.setAttribute('y2',ty);
-    jt.setAttribute('cx',ex);jt.setAttribute('cy',ey);
-    tool.setAttribute('y',ty-12);
-    var top=ty-12;paint.setAttribute('y',top);paint.setAttribute('height',Math.max(0,362-top));
-    pct.textContent=Math.round((330-ty)/270*100)+' %';
-  }
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){pose(160);return;}
-  var T=9000,t0=null;
-  function frame(ts){
-    if(t0===null)t0=ts;
-    var p=((ts-t0)%T)/T,k=Math.min(p/0.82,1);
-    k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    paint.style.opacity=p>0.94?String((1-p)/0.06):'1';
-    pose(330-270*k);
-    requestAnimationFrame(frame);
-  }
-  pose(330);requestAnimationFrame(frame);
 })();
 </script>
 
