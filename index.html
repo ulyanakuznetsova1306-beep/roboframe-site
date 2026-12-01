@@ -7,16 +7,16 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Сайт Робофрейм</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Раскладка: чередование тёмных и светлых полос во всю ширину, контент в колонке 1200px; один сигнальный цвет на главном действии */
+/* Фирменный стиль: Ice Blue (брендбук «Ледяной голубой»). Раскладка: чередование тёмных и светлых полос во всю ширину, контент в колонке 1200px; один сигнальный цвет на главном действии */
 :root{
-  --graphite:#15181C; --ink2:#22272E; --night:#0F1215; --line:#3A414A;
-  --steel:#5B636D; --mute:#A3ABB5; --soft:#D5D9DD;
-  --concrete:#ECEDE9; --concrete2:#DADCD6; --rule:#C9CCC6; --white:#FFFFFF;
-  --signal:#C8F135;
-  --sans:'Manrope','Helvetica Neue',Arial,sans-serif;
-  --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  --graphite:#0E1A25; --ink2:#172838; --night:#0A141D; --line:#2A4152;
+  --steel:#4A6274; --mute:#A6BCCB; --soft:#CFDDE6;
+  --concrete:#E6F0F5; --concrete2:#D3E2EA; --rule:#BFD0DA; --white:#FFFFFF;
+  --signal:#78CDEE;
+  --sans:'Exo 2','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono','SF Mono',Menlo,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -34,7 +34,7 @@ a{color:inherit}
 .band{width:100%}
 .wrap{max-width:75rem;margin:0 auto;padding-block:5.5rem;padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:2.25rem}
 .dark{background:var(--graphite);color:var(--white)}
-.night{background-color:var(--night);background-image:linear-gradient(#1A1F25 1px,transparent 1px),linear-gradient(90deg,#1A1F25 1px,transparent 1px);background-size:3rem 3rem;color:var(--white)}
+.night{background-color:var(--night);background-image:linear-gradient(#13232F 1px,transparent 1px),linear-gradient(90deg,#13232F 1px,transparent 1px);background-size:3rem 3rem;color:var(--white)}
 .white{background:var(--white)}
 .stone{background:var(--concrete2)}
 .sig{background:var(--signal)}
@@ -63,22 +63,19 @@ a{color:inherit}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--graphite);color:var(--white)}
 header .in{max-width:75rem;margin:0 auto;padding-block:.75rem;padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.75rem}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;letter-spacing:.03em;font-size:1.1rem;min-height:2.75rem}
-.logo svg{width:2rem;height:2rem}
+.logo img{display:block;height:1.9rem;width:auto;max-width:100%}
+footer .logo img{height:2.3rem}
 nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-left:auto;font-weight:500;font-size:.95rem}
 nav a{text-decoration:none;padding:.7rem 0;border-bottom:2px solid transparent}
 nav a[aria-current="page"]{border-bottom-color:var(--signal)}
 nav a:hover{border-bottom-color:var(--steel)}
 @media (max-width:40rem){header{position:static}header .btn{display:none}nav{margin-left:0;gap:0 1.1rem;font-size:.9rem}}
-.dirs{display:flex;flex-wrap:wrap;gap:2px}
-.dirs button{min-height:2.2rem;padding:.3rem .75rem;border:0;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;font:500 .85rem var(--sans)}
-.dirs button[aria-pressed="true"]{background:var(--signal);color:var(--graphite);font-weight:700}
-#dnote{background:var(--signal);color:var(--graphite);font-weight:700;padding:.7rem 1rem}
 /* первый экран */
 .hero .wrap{padding-block:4.5rem 3.5rem}
 .hero .split{align-items:center}
-.scene{background:#0C0E11;border:1px solid #262C34;display:flex;flex-direction:column}
+.scene{background:#081018;border:1px solid #1C3040;display:flex;flex-direction:column}
 .scene svg{display:block;width:100%;height:auto}
-.scene .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.7rem 1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;border-top:1px solid #262C34;color:var(--mute)}
+.scene .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.7rem 1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;border-top:1px solid #1C3040;color:var(--mute)}
 .scene .bar b{color:var(--signal);font-weight:500}
 #tool{filter:drop-shadow(0 0 10px var(--signal))}
 .plates{max-width:75rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr))}
@@ -117,7 +114,7 @@ label{display:flex;flex-direction:column;gap:.35rem;font-size:.82rem;color:var(-
 input,textarea{font:inherit;font-size:1rem;padding:.8rem .9rem;background:var(--ink2);border:1px solid var(--steel);color:var(--white);width:100%;color-scheme:dark}
 .full{grid-column:1/-1}
 #sent{background:var(--ink2);border-left:4px solid var(--signal);padding:1rem 1.25rem}
-footer{background:#0C0E11;color:var(--mute);font-size:.9rem}
+footer{background:#081018;color:var(--mute);font-size:.9rem}
 footer .wrap{padding-block:2.5rem;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
 footer nav{margin:0}
 .view{animation:in .35s ease-out}
@@ -127,14 +124,9 @@ footer nav{margin:0}
 
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mk" viewBox="0 0 100 100"><path d="M88 8V92" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="80" width="34" height="12" fill="currentColor"/><path d="M25 80L42 36L72 50" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><rect x="69" y="43" width="14" height="14" style="fill:var(--signal)"/></symbol>
-</svg>
-
 <header>
   <div class="in">
-    <a class="logo" href="#glavnaya"><svg role="img" aria-label="Робофрейм"><use href="#mk"/></svg>РОБОФРЕЙМ</a>
-    <div class="dirs" id="dirs" role="group" aria-label="Направление компании" hidden></div>
+    <a class="logo" href="#glavnaya"><img src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм" width="283" height="30"></a>
     <nav aria-label="Основное меню">
       <a href="#glavnaya" data-nav="glavnaya">Главная</a>
       <a href="#zastroyshchikam" data-nav="zastroyshchikam">Застройщикам</a>
@@ -153,7 +145,6 @@ footer nav{margin:0}
     <div class="wrap">
       <div class="split">
         <div style="flex:1.1 1 24rem;gap:1.5rem">
-          <p id="dnote" hidden>Пример: так сайт перестроится, когда откроется это направление. Тексты условные.</p>
           <span class="lab" id="hl">Роботизированный подрядчик · Москва и область</span>
           <h1 id="hh">Отделку выполняют роботы. За результат отвечаем мы</h1>
           <p class="lead" id="hp">Вы принимаете объём работ по акту, а не арендуете технику. Стартовая операция — окраска стен.</p>
@@ -161,17 +152,17 @@ footer nav{margin:0}
         </div>
         <div class="scene" style="gap:0">
           <svg viewBox="0 0 600 392" role="img" aria-label="Демонстрация: рука робота ведёт инструмент вверх по стене и окрашивает её">
-            <rect x="372" y="20" width="228" height="342" fill="#1E242B"/>
-            <g stroke="#2A3038" stroke-width="1"><path d="M372 77H600M372 134H600M372 191H600M372 248H600M372 305H600M448 20V362M524 20V362"/></g>
-            <rect id="paint" x="375" y="330" width="225" height="32" fill="#E9EBE6"/>
+            <rect x="372" y="20" width="228" height="342" fill="#13232F"/>
+            <g stroke="#1F3444" stroke-width="1"><path d="M372 77H600M372 134H600M372 191H600M372 248H600M372 305H600M448 20V362M524 20V362"/></g>
+            <rect id="paint" x="375" y="330" width="225" height="32" fill="#E6F0F5"/>
             <path d="M372 14V362" stroke="#FFFFFF" stroke-width="6"/>
-            <path d="M0 362H600" stroke="#3A414A" stroke-width="2"/>
+            <path d="M0 362H600" stroke="#2A4152" stroke-width="2"/>
             <rect x="118" y="338" width="144" height="24" fill="#FFFFFF"/>
-            <circle cx="146" cy="368" r="11" fill="#5B636D"/><circle cx="234" cy="368" r="11" fill="#5B636D"/>
+            <circle cx="146" cy="368" r="11" fill="#4A6274"/><circle cx="234" cy="368" r="11" fill="#4A6274"/>
             <line id="l1" x1="190" y1="338" x2="250" y2="190" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
             <line id="l2" x1="250" y1="190" x2="356" y2="250" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-            <circle id="jt" cx="250" cy="190" r="7" fill="#15181C"/>
-            <circle cx="190" cy="338" r="8" fill="#15181C"/>
+            <circle id="jt" cx="250" cy="190" r="7" fill="#0E1A25"/>
+            <circle cx="190" cy="338" r="8" fill="#0E1A25"/>
             <rect id="tool" x="350" y="238" width="22" height="24" style="fill:var(--signal)"/>
           </svg>
           <div class="bar"><span>ДЕМО · МЕСТО ДЛЯ ВИДЕО С ОБЪЕКТА</span><span>ОКРАШЕНО <b id="pct">0 %</b></span></div>
@@ -394,9 +385,8 @@ footer nav{margin:0}
   </div>
 </div></div></section>
 
-<div class="band" style="background:#0C0E11;color:var(--mute);border-bottom:1px solid var(--line)"><div class="wrap" style="padding-block:1rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem"><span class="lab" style="color:var(--mute)">Демо для команды. На рабочем сайте этой полосы не будет: направления включаются в админке</span><button class="btn ghost" id="demo" type="button" aria-pressed="false">Показать будущие направления</button></div></div>
 <footer><div class="wrap">
-  <a class="logo" href="#glavnaya" style="color:var(--white)"><svg aria-hidden="true"><use href="#mk"/></svg>РОБОФРЕЙМ</a>
+  <a class="logo" href="#glavnaya"><img src="brand/ice-blue-s-podpisyu-dlya-temnogo-fona.svg" alt="Робофрейм, роботизированный строительный подрядчик" width="283" height="37"></a>
   <nav aria-label="Меню в подвале"><a href="#zastroyshchikam">Застройщикам</a><a href="#tehnologiya">Технология</a><a href="#kariera">Карьера</a></nav>
   <span class="lab" style="color:var(--mute)">[Юрлицо] · [ИНН] · [год]</span>
 </div></footer>
@@ -428,30 +418,6 @@ footer nav{margin:0}
     if(el&&el.closest('[hidden]')){location.hash='glavnaya';show();}
     if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   });
-
-  /* направления: на старте одно, переключатель скрыт */
-  var DIRS={stroy:{n:'Строй',c:'#C8F135'},bas:{n:'Беспилотные',c:'#B7A6FF',l:'Беспилотные системы',h:'[Заголовок направления «Беспилотные системы»]'},agro:{n:'Агро',c:'#7BDB73',l:'Агро',h:'[Заголовок направления «Агро»]'},med:{n:'Мед',c:'#4FD3EA',l:'Мед',h:'[Заголовок направления «Мед»]'}};
-  var dirs=document.getElementById('dirs'),demo=document.getElementById('demo'),hl=document.getElementById('hl'),hh=document.getElementById('hh'),hp=document.getElementById('hp'),dnote=document.getElementById('dnote');
-  var base={l:hl.textContent,h:hh.textContent,p:hp.textContent};
-  dirs.innerHTML=Object.keys(DIRS).map(function(k){return '<button type="button" data-dir="'+k+'">'+DIRS[k].n+'</button>';}).join('');
-  function setDir(k){
-    var d=DIRS[k],first=k==='stroy';
-    document.documentElement.style.setProperty('--signal',d.c);
-    dirs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.dir===k));});
-    hl.textContent=first?base.l:'Робофрейм · '+d.l;
-    hh.textContent=first?base.h:d.h;
-    hp.textContent=first?base.p:'Здесь будут свои тексты, объекты и форма заявки этого направления.';
-    dnote.hidden=first;
-    if(!first&&location.hash&&location.hash!=='#glavnaya'){location.hash='glavnaya';}
-    if(!first)window.scrollTo(0,0);
-  }
-  dirs.addEventListener('click',function(e){var b=e.target.closest('[data-dir]');if(b)setDir(b.dataset.dir);});
-  demo.addEventListener('click',function(){
-    var on=dirs.hidden;dirs.hidden=!on;demo.setAttribute('aria-pressed',String(on));
-    demo.textContent=on?'Скрыть будущие направления':'Показать будущие направления';
-    setDir('stroy');if(on)window.scrollTo(0,0);
-  });
-  setDir('stroy');
 
   var form=document.getElementById('lead'),sent=document.getElementById('sent'),err=document.getElementById('err');
   form.addEventListener('submit',function(e){
