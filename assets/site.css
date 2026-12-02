@@ -240,7 +240,7 @@ nav a{transition:border-color .2s}
 .hero .wrap{padding-block:clamp(4rem,9vw,7.5rem);gap:1.75rem}
 .hero .lead{font-size:1.25rem;margin-top:0}
 .hero:not(.home) .wrap>*{max-width:42rem;position:relative;z-index:1}
-.hero:not(.home)::after{content:"";position:absolute;top:50%;right:max(1.25rem,calc(50% - 37.5rem + 1.25rem));width:min(26rem,34vw);aspect-ratio:10/3;transform:translateY(-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cpath d='M20 3H380L397 20V100L380 117H20L3 100V20Z' fill='none' stroke='%2378CDEE' stroke-width='3'/%3E%3Crect x='70' y='57' width='260' height='6' fill='%23E6F0F5'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero:not(.home)::after{content:"";position:absolute;top:50%;right:max(1.25rem,calc(50% - 37.5rem + 1.25rem));width:min(15rem,22vw);aspect-ratio:487/480;transform:translateY(-50%);pointer-events:none;background:url("../brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg") center/contain no-repeat}
 @media (max-width:66rem){.hero:not(.home)::after{display:none}}
 .hero.home .split{align-items:center;gap:3rem 4rem}
 .split>.htext{flex:1.15 1 26rem;gap:1.75rem}
