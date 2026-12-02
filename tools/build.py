@@ -50,7 +50,7 @@ FORM_TEXT = {
 EXTRA_CSS = """
 /* ---- добавлено при подготовке к запуску ---- */
 .fmark{width:min(38%,10rem);height:auto}
-h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
+h1,h2,h3{overflow-wrap:anywhere}
 .day.notime{grid-template-columns:1fr}
 label small.ferr,.check small.ferr{color:#FFB4A8;font-size:.82rem}
 input[aria-invalid="true"]{border-color:#FFB4A8}
