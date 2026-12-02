@@ -95,7 +95,15 @@ var SITE = {
     /* подсказываем об ошибке сразу, как человек ушёл с поля; сами значения не трогаем никогда */
     ['company', 'name'].forEach(function (n) { if (el(n)) el(n).addEventListener('blur', function () { if (el(n).value || el(n).hasAttribute('aria-invalid')) checks[n](); }); });
     ['phone', 'email'].forEach(function (n) { el(n).addEventListener('blur', function () { if (el('phone').value || el('email').value || hint.classList.contains('bad')) checks.contact(); }); });
-    el('file').addEventListener('change', checks.file);
+    /* своя кнопка выбора файла: имя файла рядом и крестик, чтобы убрать */
+    var fname = document.getElementById('n-file'), fclear = document.getElementById('x-file');
+    var fileUi = function () {
+      var file = el('file').files && el('file').files[0];
+      fname.textContent = file ? file.name : 'Файл не выбран';
+      fclear.hidden = !file;
+    };
+    el('file').addEventListener('change', function () { fileUi(); checks.file(); });
+    fclear.addEventListener('click', function () { el('file').value = ''; fileUi(); checks.file(); el('file').focus(); });
     el('consent').addEventListener('change', checks.consent);
 
     var say = function (text, bad) { note.textContent = text; note.hidden = !text; note.classList.toggle('bad', !!bad); };

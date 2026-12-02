@@ -241,7 +241,7 @@ def form_html(kind, vacancy=''):
       <label class="full">Компания<input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company"><small class="ferr" id="e-company" hidden></small></label>
       {contact}
       <label class="full">Комментарий об объекте<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Город, вид работ, площадь, сроки. Необязательно.</small></label>
-      <label class="full">План или ведомость<input id="f-file" name="file" type="file" accept=".pdf,.xlsx,.jpg,.jpeg,.png" data-ext="pdf,xlsx,jpg,jpeg,png" aria-describedby="h-file e-file"><small class="fhint" id="h-file">Один файл PDF, XLSX, JPG или PNG, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></label>'''
+      <div class="full ffile"><label for="f-file">План или ведомость</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.xlsx,.jpg,.jpeg,.png" data-ext="pdf,xlsx,jpg,jpeg,png" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>×</button></div><small class="fhint" id="h-file">Один файл PDF, XLSX, JPG или PNG, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
         done = '<b>Заявка отправлена.</b> Мы свяжемся с вами по указанному контакту.'
     else:
         head = ('<h2>Откликнуться на вакансию</h2><p class="lead">Оставьте контакт, расскажем про условия и пригласим на объект посмотреть на работу вживую.</p>')
@@ -251,7 +251,7 @@ def form_html(kind, vacancy=''):
       <label class="full">Имя<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><small class="ferr" id="e-name" hidden></small></label>
       {contact}
       <label class="full">Комментарий<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Коротко о себе. Необязательно.</small></label>
-      <label class="full">Резюме<input id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><small class="fhint" id="h-file">Один файл PDF или DOCX, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></label>'''
+      <div class="full ffile"><label for="f-file">Резюме</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>×</button></div><small class="fhint" id="h-file">Один файл PDF или DOCX, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
         done = '<b>Отклик отправлен.</b> Мы свяжемся с вами по указанному контакту.'
     return f'''
 <section class="band dark" id="zayavka"><div class="wrap"><div class="split">
@@ -371,7 +371,14 @@ label.inl{display:inline;font-size:inherit;color:inherit}
 .topic label{flex-direction:row;align-items:center;gap:.5rem;font-size:1rem;color:var(--white);border:1px solid var(--steel);padding:.6rem 1rem;min-height:2.75rem;cursor:pointer}
 .topic input{width:1.1rem;height:1.1rem;margin:0;padding:0;accent-color:var(--signal)}
 .topic label:has(input:checked){border-color:var(--signal)}
-input[type=file]{padding:.6rem;font-size:.92rem}
+.ffile{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.fpickrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;position:relative}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;padding:0;border:0}
+.fpick{flex-direction:row;cursor:pointer;font-size:.95rem;min-height:2.75rem;padding:.5rem 1.1rem}
+.vh:focus-visible+.fpick{outline:3px solid var(--signal);outline-offset:3px}
+.vh[aria-invalid="true"]+.fpick{border-color:#FFB4A8}
+.fname{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere;color:var(--soft);font-size:.95rem}
+.fclear{width:2.75rem;height:2.75rem;flex:none;border:1px solid var(--steel);background:none;color:var(--white);font-size:1.4rem;line-height:1;cursor:pointer}
 .vac{margin:0;color:var(--soft)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #fnote{padding:1rem 1.25rem;background:var(--ink2);border-left:4px solid var(--signal)}
