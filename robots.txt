@@ -1,0 +1,4 @@
+# Сайт закрыт от поисковиков до запуска.
+# Чтобы открыть: в tools/build.py поставить INDEXABLE = True и пересобрать.
+User-agent: *
+Disallow: /
