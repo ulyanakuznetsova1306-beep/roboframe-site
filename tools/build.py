@@ -379,6 +379,11 @@ def page_html(p, body):
   <div class="row"><button class="btn" type="button" data-cookie="yes">Принять</button><button class="btn ghost" type="button" data-cookie="no">Отказаться</button></div>
 </div>
 
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/motion.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

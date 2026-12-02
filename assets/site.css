@@ -125,6 +125,16 @@ footer .wrap{padding-block:2.5rem;flex-direction:row;flex-wrap:wrap;justify-cont
 footer nav{margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view{animation:none}.btn{transition:none}}
 
+/* ================= ДВИЖЕНИЕ (assets/motion.js) ================= */
+html.lenis{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis.lenis-smooth iframe{pointer-events:none}
+/* строки заголовков едут из-под маски; запас снизу, чтобы не срезать «у», «р», «д» */
+.ln-mask{padding-bottom:.12em;margin-bottom:-.12em}
+/* шкала этапов: номер загорается, когда до него доехала прокрутка. Без скрипта горят все */
+.tl li::before{background:color-mix(in srgb,var(--signal) calc(var(--on,1)*100%),var(--steel))}
+
 /* ---- добавлено при подготовке к запуску ---- */
 .fmark{width:min(38%,10rem);height:auto}
 h1,h2,h3{overflow-wrap:anywhere}

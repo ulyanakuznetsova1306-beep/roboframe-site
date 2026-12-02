@@ -106,7 +106,7 @@ var SITE = {
     var b = e.target.closest('[data-scroll]'); if (!b) return;
     var el = document.getElementById(b.dataset.scroll); if (!el) return;
     if (b.dataset.topic) setTopic(b.dataset.topic);
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    if (window.rfScrollTo) window.rfScrollTo(el); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     var first = el.querySelector('input[type=text]:not([tabindex="-1"])');
     if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, reduce ? 0 : 500);
   });
