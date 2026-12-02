@@ -124,6 +124,34 @@ def sales_contacts():
     return '<h3>Отдел продаж</h3><p class="contact">%s</p><p class="contact">%s</p>' % (ph, em)
 
 
+# ---------- образец отчёта: план этажа и таблица. Данные условные ----------
+REPORT = '''    <div class="doc">
+      <div class="dochead"><b>Отчёт к акту приёмки · этаж 7</b><span>Образец. Данные условные</span></div>
+      <div class="docbody">
+        <svg class="plan" viewBox="0 0 560 300" role="img" aria-label="План этажа: принятые помещения закрашены, помещение в работе заштриховано, помещение в плане пустое">
+          <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#DDF1FA"/><rect width="3.5" height="9" fill="#78CDEE"/></pattern></defs>
+          <g data-room="a"><rect class="rm" x="12" y="12" width="150" height="186" fill="#78CDEE"/><text x="24" y="38" class="rn">кв. 61 · гостиная</text><text x="24" y="56" class="ra">48,2 м²</text></g>
+          <g data-room="b"><rect class="rm" x="162" y="12" width="118" height="186" fill="#78CDEE"/><text x="174" y="38" class="rn">кв. 61 · спальня</text><text x="174" y="56" class="ra">36,5 м²</text></g>
+          <g data-room="c"><rect class="rm" x="280" y="12" width="150" height="186" fill="url(#hatch)"/><rect class="rl" x="288" y="22" width="122" height="42" fill="#fff"/><text x="296" y="38" class="rn">кв. 62 · гостиная</text><text x="296" y="56" class="ra">51,0 м²</text></g>
+          <g data-room="d"><rect class="rm" x="430" y="12" width="118" height="186" fill="#fff"/><text x="442" y="38" class="rn">кв. 62 · коридор</text><text x="442" y="56" class="ra">22,4 м²</text></g>
+          <g fill="none" stroke="#0E1A25"><rect x="12" y="12" width="536" height="276" stroke-width="4"/><path d="M12 198H548M162 12V198M430 12V198" stroke-width="2"/><path d="M280 12V198" stroke-width="4"/></g>
+          <g stroke="#fff" stroke-width="5"><path d="M96 198h30M206 198h30M340 198h30M474 198h30M50 12h60M196 12h50M320 12h60M464 12h50"/></g>
+          <g fill="none" stroke="#4A6274" stroke-width="1"><path d="M96 198v-30a30 30 0 0 1 30 30M206 198v-30a30 30 0 0 1 30 30M340 198v-30a30 30 0 0 1 30 30M474 198v-30a30 30 0 0 1 30 30"/><path d="M50 10h60M50 14h60M196 10h50M196 14h50M320 10h60M320 14h60M464 10h50M464 14h50"/><path d="M236 232h88v56h-88zM236 232l88 56M324 232l-88 56"/></g>
+          <text x="24" y="250" class="ra">Коридор этажа</text>
+        </svg>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">Помещение</th><th scope="col">Площадь стен</th><th scope="col">Слои</th><th scope="col">Фото</th><th scope="col">Статус</th></tr></thead>
+          <tbody>
+            <tr data-room="a"><td>Кв. 61 · гостиная</td><td class="num">48,2 м²</td><td class="num">2</td><td class="num">6</td><td><span class="st">ПРИНЯТО</span></td></tr>
+            <tr data-room="b"><td>Кв. 61 · спальня</td><td class="num">36,5 м²</td><td class="num">2</td><td class="num">4</td><td><span class="st">ПРИНЯТО</span></td></tr>
+            <tr data-room="c"><td>Кв. 62 · гостиная</td><td class="num">51,0 м²</td><td class="num">1</td><td class="num">3</td><td><span class="st w">В РАБОТЕ</span></td></tr>
+            <tr data-room="d"><td>Кв. 62 · коридор</td><td class="num">22,4 м²</td><td class="num">0</td><td class="num">0</td><td><span class="st p">В ПЛАНЕ</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>'''
+
+
 # ---------- повторяемые блоки ----------
 def work_card(w):
     return ('        <a class="rowlink" href="vidy-rabot.html#%s"><span><b>%s</b><span class="rs">%s</span></span>%s</a>'
@@ -573,12 +601,97 @@ nav a{transition:border-color .2s}
 .rv-wait{opacity:0;transform:translateY(22px)}
 .rv-wait.rv-in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
 @media (prefers-reduced-motion:reduce){.btn,.arr,.rowlink b{transition:none}.pass.play .lanes{animation:none}.rv-wait{opacity:1;transform:none}}
+
+/* ================= ДЕТАЛИ И ХАРАКТЕР =================
+   Язык строительного чертежа: развёртка стены, оси, размерные линии, план этажа. */
+/* первый экран: сетка подсвечивается под курсором, по низу идёт линейка */
+.hero{background-image:linear-gradient(90deg,#3A566A 1px,transparent 1px),linear-gradient(90deg,#2A4152 1px,transparent 1px),linear-gradient(#13232F 1px,transparent 1px),linear-gradient(90deg,#13232F 1px,transparent 1px);background-size:3rem .9rem,.6rem .4rem,3rem 3rem,3rem 3rem;background-repeat:repeat-x,repeat-x,repeat,repeat;background-position:left bottom,left bottom,0 0,0 0}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#2F5269 1px,transparent 1px),linear-gradient(90deg,#2F5269 1px,transparent 1px);background-size:3rem 3rem;-webkit-mask-image:radial-gradient(17rem circle at var(--mx,-99rem) var(--my,-99rem),#000,transparent);mask-image:radial-gradient(17rem circle at var(--mx,-99rem) var(--my,-99rem),#000,transparent)}
+.hero .wrap{position:relative;z-index:1}
+.hero.home h1{font-size:clamp(2.4rem,5vw,4.1rem)}
+.split>.htext{flex:1 1 25rem}
+.art{flex:1.15 1 24rem}
+.art .frame{aspect-ratio:4/3}
+.art .frame>div{background:#07101A}
+.pfront{stroke-dasharray:.0018 .9982;stroke-dashoffset:0;opacity:0}
+.pass.play .lanes{animation:none}
+.readout{display:flex;align-items:center;gap:1rem;font:500 .85rem var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.readout b{font-weight:500;color:#fff}
+.readout .bar{flex:1;height:2px;background:var(--line);position:relative}
+.readout .bar i{position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,1))}
+.readout .pc{min-width:3.2rem;text-align:right}
+
+/* что покупает заказчик */
+.claim .wrap{gap:1.5rem}
+.claim h2{font-size:1.35rem;letter-spacing:0;color:var(--mute);font-weight:600}
+.strike{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1em;font-weight:800;font-size:clamp(2.1rem,6.4vw,5rem);line-height:1.08;letter-spacing:-.02em}
+.strike li{width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.strike s{text-decoration:none;color:#6F8A9C;position:relative;display:inline-block}
+.strike s::after{content:"";position:absolute;left:-.12em;right:-.12em;top:54%;height:.07em;background:var(--signal);transform-origin:left;transition:transform .9s var(--ease)}
+.strike li.rv-wait{opacity:1;transform:none}
+.strike li.rv-wait s::after{transform:scaleX(0)}
+.strike li.rv-wait.rv-in s::after{transform:none}
+.strike li:nth-child(2) s::after{transition-delay:.18s}.strike li:nth-child(3) s::after{transition-delay:.36s}
+.strike .yes{color:var(--signal);margin-top:.18em}
+.strike li.yes.rv-wait{opacity:0;transform:translateY(.25em)}
+.strike li.yes.rv-wait.rv-in{opacity:1;transform:none;transition:opacity .8s var(--ease) .6s,transform .8s var(--ease) .6s}
+.claim .lead{margin-top:1rem}
+
+/* строка вида работ: стрелка в плашке */
+.rowlink>.arr{width:3.25rem;height:3.25rem;padding:.95rem;background:var(--graphite);color:#fff;clip-path:polygon(.6rem 0,100% 0,100% calc(100% - .6rem),calc(100% - .6rem) 100%,0 100%,0 .6rem);transition:background-color .25s,color .25s}
+.rowlink:hover>.arr{transform:none;background:var(--signal);color:var(--graphite)}
+.rowlink b{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+
+/* шкала этапов: линия прочерчивается */
+.tl li.rv-wait:not(.rv-in)::after{transform:scaleX(0)}
+.tl li.rv-wait.rv-in::after{transform:none;transition:transform 1.1s var(--ease) .25s}
+.tl li::after{transform-origin:left top}
+.tl.v li.rv-wait:not(.rv-in)::after{transform:scaleY(0)}
+@media (max-width:44rem){.tl li.rv-wait:not(.rv-in)::after{transform:scaleY(0)}}
+.dark .tl li::after{background:var(--steel)}
+
+/* рисунки к шагам технологии */
+.tl.v{max-width:54rem}
+.tl.v li{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;column-gap:2.5rem;align-content:start}
+.tl.v li>*{grid-column:1}
+.tl.v li>.ico{grid-column:2;grid-row:1/span 2;width:6.5rem;height:6.5rem}
+.tl.v li>.ph{grid-column:1/-1;margin-top:1rem}
+.ico path,.ico circle{fill:none;stroke:var(--graphite);stroke-width:1.5}
+.ico .f{fill:var(--signal);stroke:none}
+.ico .d{fill:var(--graphite)}
+@media (max-width:44rem){.tl.v li{grid-template-columns:minmax(0,1fr) 4rem;column-gap:1rem}.tl.v li>.ico{width:4rem;height:4rem}}
+
+/* отчёт: план этажа рядом с таблицей */
+.head>div{flex:1 1 26rem;max-width:44rem}
+.docbody{display:grid;grid-template-columns:minmax(0,1fr)}
+.plan{display:block;width:100%;height:auto;padding:1.5rem 1.75rem;box-sizing:border-box;border-bottom:1px solid var(--concrete2)}
+.plan .rn{font:700 12.5px var(--sans);fill:var(--graphite)}
+.plan .ra{font:500 11.5px var(--mono);fill:#2E4A5C}
+.plan .rm{transition:opacity .2s}
+.doc:has(.hot) .plan g[data-room]:not(.hot) .rm{opacity:.45}
+.doc tr[data-room]{transition:background-color .2s}
+.doc tr.hot{background:#E3F4FB}
+.doc .tbl table{min-width:31rem}
+.st.w::before{background:repeating-linear-gradient(45deg,var(--signal) 0 2px,#DDF1FA 2px 4px)}
+.st.p::before{background:#fff}
+@media (min-width:64rem){
+  .docbody{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+  .plan{border-bottom:0;border-right:1px solid var(--concrete2)}
+  .doc .tbl table{min-width:0;font-size:.9rem}
+  .doc td,.doc th{padding-inline:1rem .25rem}
+  .doc th{font-size:.68rem}
+}
+@media (max-width:36rem){.plan{padding:1rem}.plan text,.plan .rl{display:none}}
+
+/* голубая плашка: сетка внутри */
+.plate.cta{background-image:linear-gradient(rgba(14,26,37,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(14,26,37,.09) 1px,transparent 1px);background-size:3rem 3rem;background-position:-1px -1px}
+@media (prefers-reduced-motion:reduce){.strike s::after,.tl li::after{transition:none!important;transform:none!important}.strike li.yes.rv-wait{opacity:1;transform:none}}
 """
 
 
 def src(name):
     t = open(os.path.join(SRC, name), encoding='utf-8').read()
-    t = t.replace('{{ARR}}', ARR).replace('{{CHK}}', CHK)
+    t = t.replace('{{REPORT}}', REPORT).replace('{{ARR}}', ARR).replace('{{CHK}}', CHK)
     t = re.sub(r'(<h1) style="max-width:\d+rem;hyphens:auto"', r'\1 style="hyphens:auto"', t)
     return re.sub(r'(<h1) style="max-width:\d+rem"', r'\1', t)
 

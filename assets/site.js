@@ -30,16 +30,60 @@ var SITE = {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   }
 
-  /* первый экран: схема прохода рисуется один раз при загрузке */
+  /* первый экран: схема стены закрашивается полосами по кругу. Без скрипта и при «уменьшении движения» стена просто закрашена */
   var pass = document.querySelector('.pass');
-  if (pass && !reduce) pass.classList.add('play');
+  if (pass && !reduce) {
+    var lanes = pass.querySelector('.lanes'), head = pass.querySelector('.pfront');
+    var nEl = document.getElementById('pass-n'), pEl = document.getElementById('pass-p'), bEl = document.getElementById('pass-b');
+    var T = 7500, HOLD = 2600, FADE = 500, el0 = 0, last = null, live = false, shown = true, raf = 0;
+    var draw = function (p, fade) {
+      lanes.style.strokeDashoffset = 1 - p; lanes.style.opacity = fade;
+      head.style.strokeDashoffset = -p; head.style.opacity = p > 0 && p < 1 ? 1 : 0;
+      var n = String(Math.min(10, Math.floor(p * 10) + 1)), pc = String(Math.round(p * 100));
+      if (nEl.textContent !== n) nEl.textContent = n;
+      if (pEl.textContent !== pc) pEl.textContent = pc;
+      bEl.style.setProperty('--p', (p * fade).toFixed(3));
+    };
+    var tick = function (ts) {
+      if (last !== null) el0 += ts - last;
+      last = ts;
+      var c = el0 % (T + HOLD + FADE);
+      if (c < T) draw(c / T, 1); else if (c < T + HOLD) draw(1, 1); else draw(1, 1 - (c - T - HOLD) / FADE);
+      raf = requestAnimationFrame(tick);
+    };
+    var run = function () {
+      var on = shown && !document.hidden;
+      if (on && !live) { live = true; last = null; raf = requestAnimationFrame(tick); }
+      if (!on && live) { live = false; cancelAnimationFrame(raf); }
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { shown = es[0].isIntersecting; run(); }).observe(pass);
+    document.addEventListener('visibilitychange', run);
+    el0 = 350; run();
+  }
+
+  /* сетка первого экрана подсвечивается под курсором */
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    hero.addEventListener('pointerleave', function () { hero.style.removeProperty('--mx'); hero.style.removeProperty('--my'); });
+  }
+
+  /* образец отчёта: помещение на плане и строка таблицы подсвечивают друг друга */
+  [].forEach.call(document.querySelectorAll('.doc'), function (doc) {
+    var hot = function (id) { [].forEach.call(doc.querySelectorAll('[data-room]'), function (n) { n.classList.toggle('hot', !!id && n.dataset.room === id); }); };
+    doc.addEventListener('pointerover', function (e) { var n = e.target.closest('[data-room]'); hot(n ? n.dataset.room : ''); });
+    doc.addEventListener('pointerleave', function () { hot(''); });
+  });
 
   /* появление блоков при прокрутке. Скрываем только то, что ниже экрана: без скрипта всё видно сразу */
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    [].forEach.call(document.querySelectorAll('.tl li, .plate, .cols3 > div, .doc, .rowlink'), function (el) {
+    [].forEach.call(document.querySelectorAll('.tl li, .plate, .cols3 > div, .doc, .rowlink, .strike li'), function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       var i = [].indexOf.call(el.parentNode.children, el);
       el.style.transitionDelay = (el.matches('.tl li, .cols3 > div') ? i * 90 : 0) + 'ms';

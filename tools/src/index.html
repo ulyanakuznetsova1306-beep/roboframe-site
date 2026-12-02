@@ -11,16 +11,45 @@
                Видео ставить с обложкой и ручным запуском: <video controls preload="none" poster="..."> -->
           <div hidden data-wait="video"><span class="lab">[ФОТО ИЛИ ВИДЕО С ОБЪЕКТА]</span></div>
           <div class="frame"><div>
-            <svg class="pass" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема: робот проходит стену полосами от пола до потолка">
-              <g stroke="#1F3444" stroke-width="1"><path d="M0 80H480M0 160H480M0 240H480M96 0V320M192 0V320M288 0V320M384 0V320"/></g>
-              <path class="lanes" pathLength="1" d="M24 330V-10H72V330H120V-10H168V330H216V-10H264V330H312V-10H360V330H408V-10H456V330" fill="none" stroke="#78CDEE" stroke-width="44"/>
+            <svg class="pass" viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Схема: робот проходит стену полосами от пола до потолка">
+              <defs><mask id="wallmask"><rect x="40" y="70" width="480" height="270" fill="#fff"/><rect x="118" y="186" width="74" height="154" fill="#000"/><rect x="330" y="140" width="112" height="108" fill="#000"/></mask></defs>
+              <g fill="none" stroke="#2C4759" stroke-width="1">
+                <path d="M40 44H520M40 36V52M520 36V52M34 50L46 38M514 50L526 38M280 40V48"/>
+                <path d="M544 70V340M536 70H552M536 340H552M538 76L550 64M538 346L550 334"/>
+                <path d="M40 340V376M280 340V376M520 340V376" stroke-dasharray="3 4"/>
+                <circle cx="40" cy="390" r="13"/><circle cx="280" cy="390" r="13"/><circle cx="520" cy="390" r="13"/>
+              </g>
+              <g fill="#7F9BAD" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="40" y="394.5">А</text><text x="280" y="394.5">Б</text><text x="520" y="394.5">В</text></g>
+              <g mask="url(#wallmask)">
+                <path class="lanes" pathLength="1" d="M64 384V26H112V384H160V26H208V384H256V26H304V384H352V26H400V384H448V26H496V384" fill="none" stroke="#78CDEE" stroke-width="46"/>
+                <path class="pfront" pathLength="1" d="M64 384V26H112V384H160V26H208V384H256V26H304V384H352V26H400V384H448V26H496V384" fill="none" stroke="#fff" stroke-width="46"/>
+              </g>
+              <g fill="none" stroke="#A6BCCB" stroke-width="1.5">
+                <rect x="40" y="70" width="480" height="270"/>
+                <rect x="118" y="186" width="74" height="154"/><rect x="330" y="140" width="112" height="108"/>
+                <path d="M4 340H556" stroke-width="2.5"/>
+              </g>
+              <g fill="none" stroke="#2C4759" stroke-width="1"><path d="M118 186L192 340M330 140L442 248M442 140L330 248M386 140V248"/></g>
             </svg>
           </div></div>
+          <div class="readout" aria-hidden="true"><span>Проход <b id="pass-n">10</b> из 10</span><span class="bar"><i id="pass-b"></i></span><span class="pc"><b id="pass-p">100</b>%</span></div>
           <figcaption>Схема: робот проходит стену полосами от пола до потолка</figcaption>
         </figure>
       </div>
     </div>
   </section>
+
+
+  <section class="band dark claim"><div class="wrap">
+    <h2>Что вы покупаете</h2>
+    <ul class="strike">
+      <li><span class="vhid">Не </span><s>Робота</s></li>
+      <li><span class="vhid">Не </span><s>Аренду</s></li>
+      <li><span class="vhid">Не </span><s>Машино-смену</s></li>
+      <li class="yes">Принятый объём работ</li>
+    </ul>
+    <p class="lead">Робофрейм работает как подрядчик или субподрядчик: приезжает со своей техникой и командой и отвечает за согласованный результат.</p>
+  </div></section>
 
   <section class="band light"><div class="wrap">
     <div class="split top">
@@ -32,6 +61,11 @@
   </div></section>
 
 {{RESULT_OR_PROJECTS}}
+
+  <section class="band stone"><div class="wrap">
+    <div class="head"><div><h2>Что сделано, видно по каждому помещению</h2><p class="lead">Программа записывает, что, где и когда сделано. Вместе с актом вы получаете отчёт по помещениям.</p></div><a class="more" href="vidy-rabot.html#otchet">Порядок сдачи{{ARR}}</a></div>
+{{REPORT}}
+  </div></section>
 
   <section class="band dark"><div class="wrap">
     <div class="head"><h2>Как мы работаем</h2><a class="more" href="vidy-rabot.html#etapy">Этапы подробно{{ARR}}</a></div>
