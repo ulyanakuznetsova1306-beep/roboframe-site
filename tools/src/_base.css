@@ -133,4 +133,4 @@ html.lenis,html.lenis body{height:auto}
 /* строки заголовков едут из-под маски; запас снизу, чтобы не срезать «у», «р», «д» */
 .ln-mask{padding-bottom:.12em;margin-bottom:-.12em}
 /* шкала этапов: номер загорается, когда до него доехала прокрутка. Без скрипта горят все */
-.tl li::before{background:color-mix(in srgb,var(--signal) calc(var(--on,1)*100%),var(--steel))}
+ol.tl li::before{background:color-mix(in srgb,var(--signal) calc(var(--on,1)*100%),var(--steel))}
