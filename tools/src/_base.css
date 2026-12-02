@@ -1,3 +1,53 @@
+/* Шрифты лежат на самом сайте: без запросов к Google (152-ФЗ) */
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/exo2-400-800-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/exo2-400-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibmplexmono-400-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibmplexmono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibmplexmono-500-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibmplexmono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Фирменный стиль: Ice Blue (брендбук «Ледяной голубой»). Раскладка: чередование тёмных и светлых полос во всю ширину, контент в колонке 1200px; один сигнальный цвет на главном действии */
 :root{
   --graphite:#0E1A25; --ink2:#172838; --night:#0A141D; --line:#2A4152;
@@ -141,7 +191,9 @@ ol.tl li::before{background:color-mix(in srgb,var(--signal) calc(var(--on,1)*100
 html.gl3d .hero.home{min-height:100vh;min-height:100svh;display:flex;align-items:center;background-image:none}
 html.gl3d .hero.home::before{display:none}
 html.gl3d .hero.home .stage-gl{display:block;position:absolute;inset:0;z-index:0}
-html.gl3d .hero.home .stage-gl canvas{display:block;width:100%;height:100%}
+html.gl3d .hero.home .stage-gl{background:#0a141d}
+html.gl3d .hero.home .stage-gl canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+html.gl3d .hero.home .stage-gl.on canvas{opacity:1}
 /* тень под текстом: тон фона уходит в прозрачный, чтобы текст читался поверх сцены */
 html.gl3d .hero.home .stage-gl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,20,29,.92) 0,rgba(10,20,29,.75) 30%,rgba(10,20,29,0) 52%)}
 @media (max-width:56rem){
@@ -167,3 +219,5 @@ html.gl3d .stage-hud{display:flex;position:absolute;z-index:1;left:max(1.25rem,c
   html.gl3d .hero.home .wrap{padding-top:2rem}
   html.gl3d .hero.home .htext .lead{font-size:1.05rem}
 }
+
+html.mo .hero h1,html.mo .hero .htext>*{visibility:hidden}

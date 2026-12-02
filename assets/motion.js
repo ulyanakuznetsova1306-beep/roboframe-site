@@ -27,19 +27,24 @@
 
     /* ---------- первый экран: заголовок поднимается строками, затем текст и кнопки ---------- */
     var h1 = document.querySelector('.hero h1');
-    if (h1) {
+    var ready = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })]) : Promise.resolve();
+    /* заголовок режем на строки, только когда шрифт уже загружен: иначе строки пересобираются на лету и анимация дёргается */
+    if (h1) ready.then(function () {
       var hero = h1.closest('.htext') || h1.parentNode;
       var rest = [].slice.call(hero.children).filter(function (n) { return n !== h1; });
       SplitText.create(h1, {
-        type: 'lines', mask: 'lines', linesClass: 'ln', autoSplit: true,
+        type: 'lines', mask: 'lines', linesClass: 'ln',
         onSplit: function (s) {
           var tl = gsap.timeline();
           tl.from(s.lines, { yPercent: 105, duration: 1.1, stagger: 0.09, ease: ease });
           if (rest.length) tl.from(rest, { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: ease }, 0.35);
+          tl.call(function () { s.revert(); });   // после появления заголовок снова обычный текст
           return tl;
         }
       });
-    }
+      root.classList.remove('mo');
+    });
+    else root.classList.remove('mo');
 
     /* ---------- заголовки разделов: строки поднимаются, когда раздел доезжает до экрана ---------- */
     gsap.utils.toArray('main .band h2').forEach(function (h) {

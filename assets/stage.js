@@ -12,7 +12,13 @@ function webgl() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 
-if (hero && canvas && webgl()) start();
+/* место под сцену занимаем сразу, а тяжёлую часть запускаем, когда страница уже загрузилась и браузер свободен:
+   так первый экран не подтормаживает при открытии */
+if (hero && canvas && webgl()) {
+  document.documentElement.classList.add('gl3d');
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 250));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+}
 
 function start() {
   /* стили сцены должны быть на месте: если браузер взял старый файл стилей, оставляем плоскую схему */
@@ -24,7 +30,7 @@ function start() {
   const HOLES = [ { x: 1.35, y: 0, w: 0.9, h: 2.1 }, { x: 5.0, y: 0.9, w: 1.4, h: 1.25 } ];   // дверь и окно, метры от левого нижнего угла
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -42,7 +48,7 @@ function start() {
   const key = new THREE.DirectionalLight(0xffffff, 1.7);
   key.position.set(-4, 7, 7);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -7, right: 7, top: 6, bottom: -2, near: 1, far: 25 });
   key.shadow.radius = 4; key.shadow.bias = -0.0004;
   scene.add(key);
@@ -59,7 +65,7 @@ function start() {
   scene.add(grid);
 
   /* стена: текстура на холсте. Серый бетон с рустами, окрашенные полосы, проёмы прозрачные */
-  const TX = 2048, TY = Math.round(TX * H / W);
+  const TX = 1024, TY = Math.round(TX * H / W);
   const raw = document.createElement('canvas'); raw.width = TX; raw.height = TY;
   const paint = document.createElement('canvas'); paint.width = TX; paint.height = TY;
   (function concrete(g) {
@@ -67,11 +73,11 @@ function start() {
     const img = g.getImageData(0, 0, TX, TY), d = img.data;
     for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 26; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
     g.putImageData(img, 0, 0);
-    for (let k = 0; k < 900; k++) {            // раковины и пятна
+    for (let k = 0; k < 450; k++) {            // раковины и пятна
       g.fillStyle = `rgba(${Math.random() < 0.5 ? '40,52,60' : '160,172,180'},${0.05 + Math.random() * 0.1})`;
-      const r = 1 + Math.random() * 6; g.beginPath(); g.arc(Math.random() * TX, Math.random() * TY, r, 0, 7); g.fill();
+      const r = 0.5 + Math.random() * 3; g.beginPath(); g.arc(Math.random() * TX, Math.random() * TY, r, 0, 7); g.fill();
     }
-    g.strokeStyle = 'rgba(30,42,50,.35)'; g.lineWidth = 3;   // швы плит
+    g.strokeStyle = 'rgba(30,42,50,.35)'; g.lineWidth = 2;   // швы плит
     for (let x = 1; x < 4; x++) { g.beginPath(); g.moveTo(x * TX / 4, 0); g.lineTo(x * TX / 4, TY); g.stroke(); }
     g.beginPath(); g.moveTo(0, TY * 0.52); g.lineTo(TX, TY * 0.52); g.stroke();
   })(raw.getContext('2d'));
@@ -96,10 +102,10 @@ function start() {
     /* мокрый край текущего прохода и стыки полос */
     if (state.lane < N && state.lift > 0) {
       const i = state.lane, up = i % 2 === 0, yh = up ? state.lift * H : H - state.lift * H;
-      const gr = pg.createLinearGradient(0, py(yh) + (up ? 30 : -30), 0, py(yh));
+      const gr = pg.createLinearGradient(0, py(yh) + (up ? 15 : -15), 0, py(yh));
       gr.addColorStop(0, 'rgba(120,205,238,0)'); gr.addColorStop(1, 'rgba(120,205,238,.9)');
       pg.fillStyle = gr;
-      pg.fillRect(px(i * LANE), up ? py(yh) : py(yh) - 30, px(LANE), 30);
+      pg.fillRect(px(i * LANE), up ? py(yh) : py(yh) - 15, px(LANE), 15);
     }
     pg.strokeStyle = 'rgba(14,26,37,.06)'; pg.lineWidth = 2;
     for (let i = 1; i < Math.min(state.lane + 1, N); i++) { pg.beginPath(); pg.moveTo(px(i * LANE), 0); pg.lineTo(px(i * LANE), TY); pg.stroke(); }
@@ -212,7 +218,7 @@ function start() {
   }
 
   const hud = { n: hero.querySelector('#gl-n'), p: hero.querySelector('#gl-p'), b: hero.querySelector('#gl-b') };
-  let last = -1, mouse = { x: 0, y: 0 }, mx = 0, my = 0, clock = new THREE.Clock(), alive = true;
+  let wallTick = 0, cableY = -1, last = -1, mouse = { x: 0, y: 0 }, mx = 0, my = 0, clock = new THREE.Clock(), alive = true;
 
   function apply(p, dt) {
     const s = stateAt(p);
@@ -230,11 +236,12 @@ function start() {
     }
     lidar.rotation.y += dt * 2.2;
     // кабель провисает между тележкой и кареткой
+    if (Math.abs(carriage.position.y - cableY) > 0.01) { cableY = carriage.position.y;
     const a = new THREE.Vector3(0.12, 0.47, -0.05), b = new THREE.Vector3(0.12, carriage.position.y - 0.05, -0.05);
     const mid = a.clone().lerp(b, 0.5).add(new THREE.Vector3(0.16, 0, 0.12));
     cable.geometry.dispose();
-    cable.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.012, 6);
-    if (p !== last) { drawWall(s); last = p; }
+    cable.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 16, 0.012, 6); }
+    if (p !== last && (++wallTick % 2 === 0 || p === 0 || p === 1)) { drawWall(s); last = p; }
     if (hud.n) {
       const done = Math.round(Math.min(1, p) * 100);
       hud.n.textContent = String(Math.min(N, s.lane + (s.lane < N ? 1 : 0)));
@@ -287,7 +294,7 @@ function start() {
 
   /* цикл работы: проход за проходом (16 с), готовая стена (3 с), робот отъезжает к началу и стена снова серая (2,5 с) */
   const PAINT = 16, HOLD = 3, BACK = 2.5, CYCLE = PAINT + HOLD + BACK;
-  let t = reduce ? PAINT : 0.6, wipe = 0;
+  let t = reduce ? PAINT : 0.6, wipe = 0, shown = false;
   function loop() {
     requestAnimationFrame(loop);
     if (!visible || !alive) { clock.getDelta(); return; }
@@ -307,6 +314,7 @@ function start() {
     }
     frame(clock.elapsedTime);
     renderer.render(scene, camera);
+    if (!shown) { shown = true; canvas.parentNode.classList.add('on'); }
   }
   resize();
   drawWall(stateAt(0));

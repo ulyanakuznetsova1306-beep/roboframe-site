@@ -351,10 +351,10 @@ def page_html(p, body):
 <meta name="theme-color" content="#0E1A25">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/exo2-400-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>/* пока заголовки не готовы к появлению, они скрыты; если скрипт не сработает, через 2 с всё видно */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){{document.documentElement.classList.add('mo');setTimeout(function(){{document.documentElement.classList.remove('mo')}},2000)}}</script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
