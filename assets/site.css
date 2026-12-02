@@ -135,6 +135,36 @@ html.lenis,html.lenis body{height:auto}
 /* шкала этапов: номер загорается, когда до него доехала прокрутка. Без скрипта горят все */
 ol.tl li::before{background:color-mix(in srgb,var(--signal) calc(var(--on,1)*100%),var(--steel))}
 
+/* ================= ПЕРВЫЙ ЭКРАН: 3D-СЦЕНА (assets/stage.js) =================
+   Класс gl3d ставит скрипт, когда WebGL заработал. Без него остаётся плоская схема. */
+.stage-gl,.stage-hud{display:none}
+html.gl3d .hero.home{min-height:100vh;min-height:100svh;display:flex;align-items:center;background-image:none}
+html.gl3d .hero.home::before{display:none}
+html.gl3d .hero.home .stage-gl{display:block;position:absolute;inset:0;z-index:0}
+html.gl3d .hero.home .stage-gl canvas{display:block;width:100%;height:100%}
+/* тень под текстом: тон фона уходит в прозрачный, чтобы текст читался поверх сцены */
+html.gl3d .hero.home .stage-gl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,20,29,.92) 0,rgba(10,20,29,.75) 30%,rgba(10,20,29,0) 52%)}
+@media (max-width:66rem){
+  html.gl3d .hero.home .stage-gl::after{background:linear-gradient(180deg,rgba(10,20,29,.94) 0,rgba(10,20,29,.8) 42%,rgba(10,20,29,0) 62%);opacity:calc(1 - var(--fade,0))}
+  html.gl3d .hero.home .htext{opacity:calc(1 - var(--fade,0));transform:translateY(calc(var(--fade,0) * -1.5rem))}
+  html.gl3d .hero.home .row{flex-direction:row;flex-wrap:wrap}
+}
+html.gl3d .hero.home .wrap{width:100%;position:relative;z-index:1;pointer-events:none}
+html.gl3d .hero.home .wrap a{pointer-events:auto}
+html.gl3d .hero.home .art{display:none}
+html.gl3d .hero.home .htext{max-width:34rem}
+html.gl3d .hero.home .htext .lead{text-shadow:0 1px 12px rgba(10,20,29,.9)}
+html.gl3d .stage-hud{display:flex;position:absolute;z-index:1;left:max(1.25rem,calc(50% - 37.5rem + 1.25rem));right:max(1.25rem,calc(50% - 37.5rem + 1.25rem));bottom:1.5rem;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;font:500 .85rem var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.stage-hud b{font-weight:500;color:#fff;display:inline-block;min-width:1.6em;text-align:right}
+.stage-hud .bar{flex:1 1 8rem;height:2px;background:var(--line);position:relative}
+.stage-hud .bar i{position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,0))}
+.stage-hud small{flex-basis:100%;font-size:.75rem;color:var(--steel)}
+@media (max-width:66rem){
+  html.gl3d .hero.home{align-items:flex-start}
+  html.gl3d .hero.home .wrap{padding-top:2rem}
+  html.gl3d .hero.home .htext .lead{font-size:1.05rem}
+}
+
 /* ---- добавлено при подготовке к запуску ---- */
 .fmark{width:min(38%,10rem);height:auto}
 h1,h2,h3{overflow-wrap:anywhere}
