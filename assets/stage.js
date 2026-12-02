@@ -17,7 +17,7 @@ if (hero && canvas && webgl()) start();
 function start() {
   /* стили сцены должны быть на месте: если браузер взял старый файл стилей, оставляем плоскую схему */
   document.documentElement.classList.add('gl3d');
-  if (getComputedStyle(canvas.parentNode).position !== 'absolute') { document.documentElement.classList.remove('gl3d'); return; }
+  if (getComputedStyle(canvas.parentNode).display === 'none') { document.documentElement.classList.remove('gl3d'); return; }
   const C = { night: 0x0a141d, graphite: 0x0e1a25, ink: 0x172838, line: 0x2a4152, steel: 0x4a6274, mute: 0xa6bccb, signal: 0x78cdee, white: 0xffffff };
   const W = 8, H = 3, N = 8;                       // стена 8 × 3 м, 8 проходов
   const LANE = W / N;
@@ -81,9 +81,11 @@ function start() {
   const pg = paint.getContext('2d');
   const px = (m) => m / W * TX, py = (m) => TY - m / H * TY;   // метры → пиксели холста
 
-  function drawWall(state) {
+  function drawWall(state, alpha = 1) {
     pg.globalCompositeOperation = 'source-over';
+    pg.globalAlpha = 1;
     pg.drawImage(raw, 0, 0);
+    pg.globalAlpha = alpha;
     pg.fillStyle = 'rgba(213,227,235,.94)';
     for (let i = 0; i < N; i++) {
       const x0 = i * LANE, a = state.lane > i ? 1 : state.lane === i ? state.lift : 0;
@@ -101,6 +103,7 @@ function start() {
     }
     pg.strokeStyle = 'rgba(14,26,37,.06)'; pg.lineWidth = 2;
     for (let i = 1; i < Math.min(state.lane + 1, N); i++) { pg.beginPath(); pg.moveTo(px(i * LANE), 0); pg.lineTo(px(i * LANE), TY); pg.stroke(); }
+    pg.globalAlpha = 1;
     pg.globalCompositeOperation = 'destination-out'; pg.fillStyle = '#000';
     for (const o of HOLES) pg.fillRect(px(o.x), py(o.y + o.h), px(o.w), py(0) - py(o.h));
     wallTex.needsUpdate = true;
@@ -209,7 +212,7 @@ function start() {
   }
 
   const hud = { n: hero.querySelector('#gl-n'), p: hero.querySelector('#gl-p'), b: hero.querySelector('#gl-b') };
-  let progress = reduce ? 1 : 0, shown = progress, last = -1, mouse = { x: 0, y: 0 }, mx = 0, my = 0, clock = new THREE.Clock(), alive = true;
+  let last = -1, mouse = { x: 0, y: 0 }, mx = 0, my = 0, clock = new THREE.Clock(), alive = true;
 
   function apply(p, dt) {
     const s = stateAt(p);
@@ -240,79 +243,72 @@ function start() {
     }
   }
 
-  /* камера: в начале смотрит сбоку и снизу, к концу встаёт ровно напротив стены */
+  /* камера: медленно плавает между видом сбоку и видом спереди, слегка следит за роботом */
   const camA = { pos: new THREE.Vector3(-7.0, 1.35, 7.2), look: new THREE.Vector3(-2.7, 1.25, 0.6) };
   const camB = { pos: new THREE.Vector3(1.6, 2.6, 14.5), look: new THREE.Vector3(0.9, 1.45, 0) };
   const tmpP = new THREE.Vector3(), tmpL = new THREE.Vector3();
   let wide = true;
-  function frame(p) {
-    const e = p * p * (3 - 2 * p);
+  function frame(t) {
+    const e = 0.62 + 0.18 * Math.sin(t * 0.09);
     tmpP.lerpVectors(camA.pos, camB.pos, e); tmpL.lerpVectors(camA.look, camB.look, e);
-    tmpL.x += (robot.position.x - tmpL.x) * 0.2 * e;
+    tmpL.x += (robot.position.x - tmpL.x) * 0.25;
     tmpP.x += mx * 0.6; tmpP.y += my * 0.35;
-    if (!wide) {
-      tmpL.x += (robot.position.x - tmpL.x) * 0.55 * fade;
-      tmpP.x = tmpP.x * 0.6 + (tmpL.x - tmpP.x * 0.6) * 0.35 * fade;
-      tmpP.z += 7 - 2.5 * fade; tmpP.y += 1.2 - 0.8 * fade;
-    }
+    if (!wide) { tmpL.x += (robot.position.x - tmpL.x) * 0.65; tmpP.x = tmpP.x * 0.45 + tmpL.x * 0.55; tmpP.z -= 2.5; tmpP.y = 1.6 + my * 0.2; tmpL.y = 1.35; }
     camera.position.copy(tmpP); camera.lookAt(tmpL);
   }
 
   function resize() {
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const box = canvas.parentNode, w = box.clientWidth, h = box.clientHeight;
     wide = w >= 900;
     renderer.setSize(w, h, false);
     canvas.style.width = '100%'; canvas.style.height = '100%';
     camera.aspect = w / h;
     // на широком экране сцена сдвигается вправо, освобождая место для текста; на узком уходит вниз под текст
     vw = w; vh = h;
-    offset(fade);
+    offset();
     need = true;
   }
-  let need = true, vw = 1, vh = 1, fade = 0;
-  /* на узком экране текст уходит, когда робот начинает работу, и сцена занимает весь экран */
-  function offset(f) {
-    if (wide) camera.setViewOffset(vw, vh, -vw * 0.22, 0, vw, vh);
-    else camera.setViewOffset(vw, vh, 0, -vh * 0.2 * (1 - f), vw, vh);
+  let need = true, vw = 1, vh = 1;
+  function offset() {
+    if (wide) camera.setViewOffset(vw, vh, -vw * 0.18, 0, vw, vh);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(hero);
+  new ResizeObserver(resize).observe(canvas.parentNode);
 
   if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); mouse.x = (e.clientX - r.left) / r.width * 2 - 1; mouse.y = -((e.clientY - r.top) / r.height * 2 - 1); });
     hero.addEventListener('pointerleave', () => { mouse.x = 0; mouse.y = 0; });
   }
 
-  /* прокрутка: экран закрепляется, прогресс покраски идёт за прокруткой */
-  if (!reduce && window.gsap && window.ScrollTrigger) {
-    ScrollTrigger.create({
-      trigger: hero, start: 'top top', end: () => '+=' + Math.round(innerHeight * (wide ? 2.6 : 2.2)),
-      pin: true, pinSpacing: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: (st) => {
-        progress = st.progress;
-        const f = wide ? 0 : Math.min(1, Math.max(0, (st.progress - 0.02) / 0.08));
-        if (f !== fade) { fade = f; hero.style.setProperty('--fade', f.toFixed(3)); offset(f); }
-      }
-    });
-    ScrollTrigger.refresh();
-  }
-
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(hero);
   document.addEventListener('visibilitychange', () => { alive = !document.hidden; });
 
+  /* цикл работы: проход за проходом (16 с), готовая стена (3 с), робот отъезжает к началу и стена снова серая (2,5 с) */
+  const PAINT = 16, HOLD = 3, BACK = 2.5, CYCLE = PAINT + HOLD + BACK;
+  let t = reduce ? PAINT : 0.6, wipe = 0;
   function loop() {
     requestAnimationFrame(loop);
     if (!visible || !alive) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.05);
-    shown += (progress - shown) * Math.min(1, dt * 6);
-    if (Math.abs(progress - shown) < 0.0004) shown = progress;
+    if (!reduce) t = (t + dt) % CYCLE;
+    let p = Math.min(t / PAINT, 1);
+    wipe = 0;
+    if (t > PAINT + HOLD) { const k = (t - PAINT - HOLD) / BACK; wipe = k; }
     mx += (mouse.x - mx) * Math.min(1, dt * 3); my += (mouse.y - my) * Math.min(1, dt * 3);
-    apply(shown, dt);
-    frame(shown);
+    apply(p, dt);
+    if (wipe > 0) {                                   // отъезд к началу: плавный, краска уходит
+      const e = wipe * wipe * (3 - 2 * wipe), s0 = stateAt(0);
+      robot.position.x = (stateAt(1).x + (s0.x - stateAt(1).x) * e) - W / 2;
+      carriage.position.y = Math.max(0.6, stateAt(1).head + (s0.head - stateAt(1).head) * e);
+      zone.position.x = robot.position.x;
+      drawWall(stateAt(1), 1 - e); last = -1;
+    }
+    frame(clock.elapsedTime);
     renderer.render(scene, camera);
   }
   resize();
-  drawWall(stateAt(progress));
+  drawWall(stateAt(0));
   loop();
 }

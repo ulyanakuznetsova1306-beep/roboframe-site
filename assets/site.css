@@ -145,9 +145,12 @@ html.gl3d .hero.home .stage-gl canvas{display:block;width:100%;height:100%}
 /* тень под текстом: тон фона уходит в прозрачный, чтобы текст читался поверх сцены */
 html.gl3d .hero.home .stage-gl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,20,29,.92) 0,rgba(10,20,29,.75) 30%,rgba(10,20,29,0) 52%)}
 @media (max-width:66rem){
-  html.gl3d .hero.home .stage-gl::after{background:linear-gradient(180deg,rgba(10,20,29,.94) 0,rgba(10,20,29,.8) 42%,rgba(10,20,29,0) 62%);opacity:calc(1 - var(--fade,0))}
-  html.gl3d .hero.home .htext{opacity:calc(1 - var(--fade,0));transform:translateY(calc(var(--fade,0) * -1.5rem))}
-  html.gl3d .hero.home .row{flex-direction:row;flex-wrap:wrap}
+  /* на телефоне сцена идёт отдельным блоком под текстом, а не фоном за ним */
+  html.gl3d .hero.home{flex-direction:column;align-items:stretch;min-height:0}
+  html.gl3d .hero.home .wrap{order:1;padding-bottom:1.5rem}
+  html.gl3d .hero.home .stage-gl{order:2;position:relative;inset:auto;height:min(62svh,30rem)}
+  html.gl3d .hero.home .stage-gl::after{display:none}
+  html.gl3d .hero.home .stage-hud{order:3;position:static;padding:1rem 1.25rem 1.75rem}
 }
 html.gl3d .hero.home .wrap{width:100%;position:relative;z-index:1;pointer-events:none}
 html.gl3d .hero.home .wrap a{pointer-events:auto}
