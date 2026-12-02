@@ -15,6 +15,9 @@ function webgl() {
 if (hero && canvas && webgl()) start();
 
 function start() {
+  /* стили сцены должны быть на месте: если браузер взял старый файл стилей, оставляем плоскую схему */
+  document.documentElement.classList.add('gl3d');
+  if (getComputedStyle(canvas.parentNode).position !== 'absolute') { document.documentElement.classList.remove('gl3d'); return; }
   const C = { night: 0x0a141d, graphite: 0x0e1a25, ink: 0x172838, line: 0x2a4152, steel: 0x4a6274, mute: 0xa6bccb, signal: 0x78cdee, white: 0xffffff };
   const W = 8, H = 3, N = 8;                       // стена 8 × 3 м, 8 проходов
   const LANE = W / N;
@@ -259,6 +262,7 @@ function start() {
     const w = hero.clientWidth, h = hero.clientHeight;
     wide = w >= 900;
     renderer.setSize(w, h, false);
+    canvas.style.width = '100%'; canvas.style.height = '100%';
     camera.aspect = w / h;
     // на широком экране сцена сдвигается вправо, освобождая место для текста; на узком уходит вниз под текст
     vw = w; vh = h;
@@ -293,7 +297,6 @@ function start() {
     ScrollTrigger.refresh();
   }
 
-  document.documentElement.classList.add('gl3d');
   let visible = true;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(hero);
   document.addEventListener('visibilitychange', () => { alive = !document.hidden; });

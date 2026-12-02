@@ -11,7 +11,7 @@
 Правило заглушек: значение, которое начинается с «[», считается ещё не
 заполненным. На сайте оно скрыто (hidden data-wait), в коде остаётся.
 """
-import os, re, html
+import os, re, html, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tools', 'src')
@@ -389,6 +389,18 @@ def page_html(p, body):
 </html>
 '''
 
+
+
+def bust(page):
+    """Метка версии у своих стилей и скриптов (?v=...): браузер сразу берёт новый файл после правки,
+    а не старый из своей памяти. Иначе новая страница может встретиться со старыми стилями."""
+    def rep(m):
+        path = os.path.join(ROOT, 'assets', m.group(2))
+        if not os.path.exists(path):
+            return m.group(0)
+        v = hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]
+        return '%sassets/%s?v=%s"' % (m.group(1), m.group(2), v)
+    return re.sub(r'((?:src|href)=")assets/([\w./-]+\.(?:css|js))"', rep, page)
 
 EXTRA_CSS = """
 /* ---- добавлено при подготовке к запуску ---- */
@@ -779,7 +791,7 @@ def main():
                            title='%s — проект Робофрейм' % p['title'], desc='%s: %s' % (p['kind'], p['task'])), project_page(p)))
 
     for meta, body in pages:
-        open(os.path.join(ROOT, meta['file']), 'w', encoding='utf-8').write(page_html(meta, body))
+        open(os.path.join(ROOT, meta['file']), 'w', encoding='utf-8').write(bust(page_html(meta, body)))
 
     # старый адрес «Застройщикам» ведёт на «Виды работ»
     open(os.path.join(ROOT, 'zastroyshchikam.html'), 'w', encoding='utf-8').write(
