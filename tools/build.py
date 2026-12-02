@@ -11,7 +11,7 @@
 Правило заглушек: значение, которое начинается с «[», считается ещё не
 заполненным. На сайте оно скрыто (hidden data-wait), в коде остаётся.
 """
-import os, html
+import os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tools', 'src')
@@ -80,6 +80,10 @@ VACANCIES = [
 
 HAS_PROJECTS = any(p['published'] for p in PROJECTS)
 
+ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'
+CROSS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
+
 NAV = [('vidy-rabot', 'vidy-rabot.html', 'Виды работ'), ('tehnologiya', 'tehnologiya.html', 'Технология')]
 if HAS_PROJECTS:
     NAV.append(('proekty', 'proekty.html', 'Проекты'))
@@ -122,14 +126,14 @@ def sales_contacts():
 
 # ---------- повторяемые блоки ----------
 def work_card(w):
-    return ('        <a class="card link" href="vidy-rabot.html#%s"><h3>%s</h3><p class="mut">%s</p><span class="more">Состав работ и требования →</span></a>'
-            % (w['slug'], E(w['name']), E(w['short'])))
+    return ('        <a class="rowlink" href="vidy-rabot.html#%s"><span><b>%s</b><span class="rs">%s</span></span>%s</a>'
+            % (w['slug'], E(w['name']), E(w['short']), ARR))
 
 
 def work_block(w, i):
     band = 'light' if i % 2 == 0 else 'white'
     return f'''  <!-- ВИД РАБОТ: повторяемый блок -->
-  <section class="band {band}" id="{w['slug']}"><div class="wrap"><div class="split">
+  <section class="band {band}" id="{w['slug']}"><div class="wrap"><div class="split top">
     <div><h2>{E(w['name'])}</h2><p class="lead">{E(w['short'])}</p></div>
     <dl class="fields">
       {row('Поверхности', w['surfaces'])}
@@ -142,8 +146,8 @@ def work_block(w, i):
 
 
 def project_card(p):
-    return ('      <a class="card link" href="proekt-%s.html"><span class="lab">%s</span><h3>%s</h3><p class="mut">%s</p><span class="more">Смотреть проект →</span></a>'
-            % (p['slug'], E(p['kind']), E(p['title']), E(p['result'])))
+    return ('      <a class="rowlink" href="proekt-%s.html"><span><b>%s</b><span class="rs">%s</span><span class="meta">%s</span></span>%s</a>'
+            % (p['slug'], E(p['title']), E(p['result']), E(p['kind']), ARR))
 
 
 def project_page(p):
@@ -153,14 +157,13 @@ def project_page(p):
              ('<img src="%s" alt="%s">' % (E(p['media']), E(p['title'])) if p['media'] else ''))
     client = '' if (is_ph(p['client']) and not demo) or not p['client'] else '<p class="lab">Заказчик: %s</p>' % E(p['client'])
     return f'''  <section class="band night hero"><div class="wrap">
-    <p class="lab">{E(p['kind'])}</p>
-    <h1 style="max-width:52rem">{E(p['title'])}</h1>
+    <h1>{E(p['title'])}</h1>
     {client}
   </div></section>
 
   <section class="band light"><div class="wrap">
     {note}
-    <div class="split">
+    <div class="split top">
       <figure class="shot">{media}</figure>
       <dl class="fields">
         {row('Тип', p['kind'], demo)}
@@ -172,22 +175,23 @@ def project_page(p):
     </div>
   </div></section>
 
-  <section class="band sig"><div class="wrap" style="padding-block:4rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
-    <div style="flex:1 1 24rem"><h2>Есть похожий объект?</h2></div>
-    <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
+  <section class="band light"><div class="wrap">
+    <div class="plate cta">
+      <div><h2>Есть похожий объект?</h2><p>Расскажите, где строите и что нужно сделать.</p></div>
+      <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
+    </div>
   </div></section>
 '''
 
 
 def vacancy_card(v):
-    return ('      <a class="card link" href="vakansiya-%s.html"><h3>%s</h3><p class="mut">%s</p><p class="lab">%s</p><span class="more">Описание и отклик →</span></a>'
-            % (v['slug'], E(v['title']), E(v['short']), E(v['place'])))
+    return ('      <a class="rowlink" href="vakansiya-%s.html"><span><b>%s</b><span class="rs">%s</span><span class="meta">%s</span></span>%s</a>'
+            % (v['slug'], E(v['title']), E(v['short']), E(v['place']), ARR))
 
 
 def vacancy_page(v):
     return f'''  <section class="band night hero"><div class="wrap">
-    <p class="lab">Вакансия</p>
-    <h1 style="max-width:52rem">{E(v['title'])}</h1>
+    <h1>{E(v['title'])}</h1>
     <p class="lead">{E(v['short'])}</p>
     <div class="row"><button class="btn" type="button" data-scroll="zayavka">Откликнуться</button></div>
   </div></section>
@@ -200,7 +204,7 @@ def vacancy_page(v):
       {row('График', v['schedule'])}
       {row('Условия', v['terms'])}
     </dl>
-    <p><a class="more" href="kariera.html">← Все вакансии</a></p>
+    <p><a class="more back" href="kariera.html">{ARR}Все вакансии</a></p>
   </div></section>
 '''
 
@@ -209,8 +213,8 @@ def home_result():
     if HAS_PROJECTS:
         cards = '\n'.join(project_card(p) for p in PROJECTS if p['published'])
         return f'''  <section class="band stone"><div class="wrap">
-    <div class="head"><h2>Проекты</h2><a class="more" href="proekty.html">Все проекты →</a></div>
-    <div class="grid">
+    <div class="head"><h2>Проекты</h2><a class="more" href="proekty.html">Все проекты{ARR}</a></div>
+    <div class="rows">
 {cards}
     </div>
   </div></section>'''
@@ -241,7 +245,7 @@ def form_html(kind, vacancy=''):
       <label class="full">Компания<input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company"><small class="ferr" id="e-company" hidden></small></label>
       {contact}
       <label class="full">Комментарий об объекте<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Город, вид работ, площадь, сроки. Необязательно.</small></label>
-      <div class="full ffile"><label for="f-file">План или ведомость</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.xlsx,.jpg,.jpeg,.png" data-ext="pdf,xlsx,jpg,jpeg,png" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>×</button></div><small class="fhint" id="h-file">Один файл PDF, XLSX, JPG или PNG, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
+      <div class="full ffile"><label for="f-file">План или ведомость</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.xlsx,.jpg,.jpeg,.png" data-ext="pdf,xlsx,jpg,jpeg,png" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>'+CROSS+'</button></div><small class="fhint" id="h-file">Один файл PDF, XLSX, JPG или PNG, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
         done = '<b>Заявка отправлена.</b> Мы свяжемся с вами по указанному контакту.'
     else:
         head = ('<h2>Откликнуться на вакансию</h2><p class="lead">Оставьте контакт, расскажем про условия и пригласим на объект посмотреть на работу вживую.</p>')
@@ -251,12 +255,12 @@ def form_html(kind, vacancy=''):
       <label class="full">Имя<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><small class="ferr" id="e-name" hidden></small></label>
       {contact}
       <label class="full">Комментарий<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Коротко о себе. Необязательно.</small></label>
-      <div class="full ffile"><label for="f-file">Резюме</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>×</button></div><small class="fhint" id="h-file">Один файл PDF или DOCX, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
+      <div class="full ffile"><label for="f-file">Резюме</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>'+CROSS+'</button></div><small class="fhint" id="h-file">Один файл PDF или DOCX, до 10 МБ. Необязательно.</small><small class="ferr" id="e-file" hidden></small></div>'''
         done = '<b>Отклик отправлен.</b> Мы свяжемся с вами по указанному контакту.'
     return f'''
-<section class="band dark" id="zayavka"><div class="wrap"><div class="split">
+<section class="band dark" id="zayavka"><div class="wrap"><div class="split top">
   <div>{head}</div>
-  <div>
+  <div class="plate ink formbox">
     <form id="lead" data-form="{kind}" novalidate>
       {fields}
       {trap}
@@ -426,11 +430,157 @@ footer .req{display:flex;flex-direction:column;gap:.45rem;font-family:var(--mono
 .prose ul{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem}
 .prose mark{background:#FFE9A8;color:var(--graphite);padding:0 .25em}
 .prose .warn{max-width:none}
+/* ================= ПЕРЕРАБОТКА ВНЕШНЕГО ВИДА =================
+   Язык брендбука: срезанные углы у кнопок и плашек, голубая линия, крупная надпись.
+   Структура вместо одинаковых карточек: строки-ссылки, шкала этапов, колонки с линией, плашки только для главного. */
+:root{--cut:1.5rem;--ease:cubic-bezier(.16,1,.3,1)}
+::selection{background:var(--signal);color:var(--graphite)}
+html{scrollbar-color:var(--steel) var(--night)}
+input,textarea{caret-color:var(--signal)}
+a{text-underline-offset:.2em;text-decoration-thickness:1px}
+body{font-size:1.0625rem}
+h1{font-size:clamp(2.4rem,5.6vw,4.75rem);letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(1.85rem,3.4vw,2.75rem);letter-spacing:-.015em;line-height:1.08}
+h3{font-size:1.35rem}
+.lead{font-size:1.2rem;line-height:1.5;max-width:38rem}
+h2+.lead{margin-top:1rem}
+.split>*>h2+.lead{margin-top:0}
+.wrap{padding-block:clamp(4rem,8vw,7rem);gap:3rem}
+.band{--surface:var(--concrete)}.white{--surface:#fff}.stone{--surface:var(--concrete2)}.dark{--surface:var(--graphite)}.night{--surface:var(--night)}
+header{--surface:var(--graphite);border-bottom:1px solid var(--line)}
+#cookie{--surface:var(--ink2)}
+footer{border-top:1px solid var(--line)}
+.split.top{align-items:flex-start}
+.vhid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* кнопки со срезанными углами */
+.btn{position:relative;isolation:isolate;--k:.7rem;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k));transition:transform .3s var(--ease),background-color .2s;letter-spacing:.01em}
+.btn:hover{transform:translateY(-2px);background-color:#A5E0F5}
+.btn:active{transform:none}
+.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--graphite)}
+.btn.ink:hover{background-color:#1B3044}
+.btn.ink:focus-visible{box-shadow:inset 0 0 0 3px var(--signal)}
+.btn.ghost{background:var(--mute);border:0;color:inherit}
+.btn.ghost::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--surface);clip-path:polygon(calc(var(--k) - .5px) 0,100% 0,100% calc(100% - var(--k) + .5px),calc(100% - var(--k) + .5px) 100%,0 100%,0 calc(var(--k) - .5px))}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--signal);box-shadow:none}
+.btn.ghost:focus-visible::before{inset:3px}
+.vh:focus-visible+.fpick{outline:none;background:var(--signal)}
+.vh:focus-visible+.fpick::before{inset:3px}
+nav a{transition:border-color .2s}
+
+/* первый экран */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{padding-block:clamp(4rem,9vw,7.5rem);gap:1.75rem}
+.hero .lead{font-size:1.25rem;margin-top:0}
+.hero:not(.home) .wrap>*{max-width:42rem;position:relative;z-index:1}
+.hero:not(.home)::after{content:"";position:absolute;top:50%;right:max(1.25rem,calc(50% - 37.5rem + 1.25rem));width:min(26rem,34vw);aspect-ratio:10/3;transform:translateY(-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cpath d='M20 3H380L397 20V100L380 117H20L3 100V20Z' fill='none' stroke='%2378CDEE' stroke-width='3'/%3E%3Crect x='70' y='57' width='260' height='6' fill='%23E6F0F5'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:66rem){.hero:not(.home)::after{display:none}}
+.hero.home .split{align-items:center;gap:3rem 4rem}
+.split>.htext{flex:1.15 1 26rem;gap:1.75rem}
+.art{margin:0;flex:1 1 22rem;display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.art .frame{--c:2.25rem;padding:3px}
+.art .frame>div{--c:2.15rem;padding:0;display:block}
+.pass{display:block;width:100%;height:100%}
+.lanes{stroke-dasharray:1;stroke-dashoffset:0}
+.pass.play .lanes{animation:lanes 3.6s cubic-bezier(.65,0,.35,1) .35s both}
+@keyframes lanes{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.art figcaption{font-size:.85rem;color:var(--mute)}
+
+/* строки-ссылки вместо карточек */
+.rows{display:flex;flex-direction:column;border-bottom:1px solid var(--rule)}
+.split>.rows{gap:0}
+.rowlink{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit}
+.rowlink b{display:block;font-size:1.6rem;font-weight:800;line-height:1.15;letter-spacing:-.01em;transition:color .2s}
+.rowlink .rs{display:block;color:var(--steel);margin-top:.4rem;max-width:36rem}
+.rowlink .meta{display:block;font-size:.9rem;color:var(--steel);margin-top:.4rem}
+.rowlink:hover b{color:#235F77}
+.arr{width:1.5rem;height:1.5rem;flex:none;transition:transform .35s var(--ease)}
+.rowlink:hover .arr{transform:translateX(.5rem)}
+.more{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor;padding:.2rem 0}
+.more .arr{width:1.1rem;height:1.1rem}
+.more:hover .arr{transform:translateX(.3rem)}
+.more.back .arr{transform:scaleX(-1)}
+.more.back:hover .arr{transform:scaleX(-1) translateX(.3rem)}
+
+/* шкала этапов */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2.5rem 2rem;counter-reset:t;overflow:hidden}
+.tl li{counter-increment:t;position:relative;padding-top:3.75rem}
+.tl li::before{content:counter(t,decimal-leading-zero);position:absolute;top:0;left:0;width:2.5rem;height:2.5rem;display:grid;place-items:center;background:var(--signal);color:var(--graphite);font:500 .85rem var(--mono);clip-path:polygon(.45rem 0,100% 0,100% calc(100% - .45rem),calc(100% - .45rem) 100%,0 100%,0 .45rem)}
+.tl li::after{content:"";position:absolute;top:1.25rem;left:3.1rem;right:-1.4rem;height:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl h3{margin-bottom:.5rem}
+.tl p{color:var(--mute);max-width:24rem}
+.tl.lt li::after{background:var(--rule)}
+.tl.lt p{color:var(--steel);max-width:34rem}
+.tl.v{grid-template-columns:1fr;gap:0;max-width:46rem}
+.tl.v li{padding:0 0 2.5rem 4.25rem}
+.tl.v li::after{top:2.9rem;bottom:.4rem;left:1.25rem;right:auto;width:1px;height:auto}
+.tl.v li:last-child{padding-bottom:0}
+@media (max-width:44rem){
+  .tl{grid-template-columns:1fr;gap:0}
+  .tl li,.tl.v li{padding:0 0 2rem 3.75rem}
+  .tl li::after{top:2.9rem;bottom:.4rem;left:1.25rem;right:auto;width:1px;height:auto}
+  .tl li:last-child{padding-bottom:0}
+}
+
+/* колонки с линией сверху */
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.5rem 3rem}
+.split>.cols3{display:grid;flex:1.2 1 22rem}
+.cols3.two{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.cols3>div{border-top:2px solid var(--graphite);padding-top:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.cols3 p{color:var(--steel)}
+.dark .cols3>div{border-top-color:var(--signal)}
+.dark .cols3 p{color:var(--mute)}
+
+/* плашки со срезанными углами: только для главного */
+.plate{--surface:#fff;background:#fff;color:var(--graphite);padding:clamp(1.75rem,4vw,3rem);clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.plate.cta{--surface:var(--signal);background:var(--signal);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem 3rem;padding:clamp(2rem,5vw,3.75rem)}
+.plate.cta>div{flex:1 1 24rem;display:flex;flex-direction:column;gap:.75rem;max-width:40rem}
+.plate.cta p{font-size:1.1rem}
+.split>.plate.result{--surface:var(--signal);background:var(--signal);gap:1.25rem;flex:1 1 20rem}
+.split>.plate.ink,.plate.ink{--surface:var(--ink2);background:var(--ink2);color:#fff;display:flex;flex-direction:column;gap:1rem}
+.plate.ink .contact a{color:#fff}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;font-size:1.15rem;font-weight:600}
+.checks li{display:flex;gap:.7rem;align-items:flex-start}
+.chk{width:1.4rem;height:1.4rem;flex:none;margin-top:.15rem}
+
+/* образец отчёта как документ */
+.doc{background:#fff;--cut:1.25rem;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.dochead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;padding:1.1rem 1.75rem;background:var(--graphite);color:#fff}
+.dochead span{color:var(--mute);font-size:.9rem}
+.doc .tbl{background:none}
+.doc td,.doc th{padding-inline:1.75rem .5rem}
+.duty th[scope=row]{font:700 1rem var(--sans);letter-spacing:0;text-transform:none;color:var(--graphite);white-space:nowrap}
+.duty td{color:var(--steel)}
+
+/* поля материала: строки с линиями, без коробок */
+.fields{gap:0;border-bottom:1px solid var(--rule)}
+.fields .frow,.white .fields .frow{background:none;padding:1.25rem 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.5rem 2rem}
+.frow dt{font:700 1rem var(--sans);letter-spacing:0;text-transform:none;color:var(--graphite)}
+.frow dd{color:var(--steel)}
+@media (max-width:36rem){.fields .frow,.white .fields .frow{grid-template-columns:1fr}}
+
+/* форма */
+.formbox{padding:clamp(1.5rem,4vw,2.5rem)}
+.formbox input,.formbox textarea{background:var(--graphite)}
+#fnote,#sent{border:1px solid var(--signal);border-left-width:1px}
+#fnote.bad{border-color:#FFB4A8}
+.warn{border:1px solid #B7791F;border-left-width:1px}
+.fclear{display:grid;place-items:center}
+.fclear[hidden]{display:none}
+
+/* появление при прокрутке: скрываем только то, что ниже экрана и только когда скрипт готов показать */
+.rv-wait{opacity:0;transform:translateY(22px)}
+.rv-wait.rv-in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+@media (prefers-reduced-motion:reduce){.btn,.arr,.rowlink b{transition:none}.pass.play .lanes{animation:none}.rv-wait{opacity:1;transform:none}}
 """
 
 
 def src(name):
-    return open(os.path.join(SRC, name), encoding='utf-8').read()
+    t = open(os.path.join(SRC, name), encoding='utf-8').read()
+    t = t.replace('{{ARR}}', ARR).replace('{{CHK}}', CHK)
+    t = re.sub(r'(<h1) style="max-width:\d+rem;hyphens:auto"', r'\1 style="hyphens:auto"', t)
+    return re.sub(r'(<h1) style="max-width:\d+rem"', r'\1', t)
 
 
 def main():
@@ -474,14 +624,14 @@ def main():
     pages.append((dict(file='kariera.html', nav='kariera', title='Карьера — Робофрейм',
                        desc='Открытые вакансии Робофрейма: работа с роботами на строительных объектах Москвы и области.'),
                   f'''  <section class="band night hero"><div class="wrap">
-    <h1 style="max-width:52rem">Карьера</h1>
+    <h1>Карьера</h1>
     <p class="lead">Работа с настоящей техникой на настоящих объектах.</p>
   </div></section>
 
   <section class="band light"><div class="wrap">
     <h2>Открытые вакансии</h2>
-    <!-- ВАКАНСИЯ: карточка в списке, у каждой своя страница -->
-    <div class="grid">
+    <!-- ВАКАНСИЯ: строка в списке, у каждой своя страница -->
+    <div class="rows">
 {lst}
     </div>
   </div></section>
@@ -496,12 +646,12 @@ def main():
         pages.append((dict(file='proekty.html', nav='proekty', title='Проекты — Робофрейм',
                            desc='Выполненные пилоты и подряды Робофрейма: задача, условия, объём и фактический результат.'),
                       f'''  <section class="band night hero"><div class="wrap">
-    <h1 style="max-width:52rem">Проекты</h1>
+    <h1>Проекты</h1>
     <p class="lead">Пилоты и подряды: задача, условия на объекте и фактический результат.</p>
   </div></section>
 
   <section class="band light"><div class="wrap">
-    <div class="grid">
+    <div class="rows">
 {cards}
     </div>
   </div></section>

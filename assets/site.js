@@ -30,6 +30,23 @@ var SITE = {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   }
 
+  /* первый экран: схема прохода рисуется один раз при загрузке */
+  var pass = document.querySelector('.pass');
+  if (pass && !reduce) pass.classList.add('play');
+
+  /* появление блоков при прокрутке. Скрываем только то, что ниже экрана: без скрипта всё видно сразу */
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    [].forEach.call(document.querySelectorAll('.tl li, .plate, .cols3 > div, .doc, .rowlink'), function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      var i = [].indexOf.call(el.parentNode.children, el);
+      el.style.transitionDelay = (el.matches('.tl li, .cols3 > div') ? i * 90 : 0) + 'ms';
+      el.classList.add('rv-wait'); io.observe(el);
+    });
+  }
+
   var form = document.getElementById('lead');
 
   /* тема заявки: «Расчёт работ» или «Пилот». Меняется кнопкой «Обсудить пилот», адресом ?tema=pilot и вручную */

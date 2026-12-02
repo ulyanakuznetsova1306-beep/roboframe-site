@@ -42,29 +42,35 @@
 </header>
 
 <main id="main">
-  <section class="band night hero">
+  <section class="band night hero home">
     <div class="wrap">
       <div class="split">
-        <div style="flex:1.1 1 24rem;gap:1.5rem">
+        <div class="htext">
           <h1>Отделку выполняют роботы. За результат отвечаем мы</h1>
           <p class="lead">Выполняем отделочные работы на вашем объекте своей техникой и командой. Вы принимаете объём работ по акту. Работаем в Москве и Московской области.</p>
           <div class="row"><a class="btn" href="vidy-rabot.html#zayavka">Обсудить объект</a><a class="btn ghost" href="vidy-rabot.html">Виды работ</a></div>
         </div>
-        <div class="frame"><div>
-          <!-- Когда появится реальное фото или видео: убрать hidden у блока ниже и удалить картинку со знаком.
+        <figure class="art">
+          <!-- Когда появится реальное фото или видео: убрать hidden у блока ниже и удалить схему.
                Видео ставить с обложкой и ручным запуском: <video controls preload="none" poster="..."> -->
           <div hidden data-wait="video"><span class="lab">[ФОТО ИЛИ ВИДЕО С ОБЪЕКТА]</span></div>
-          <img class="fmark" src="brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg" alt="" width="150" height="148"><i></i>
-        </div></div>
+          <div class="frame"><div>
+            <svg class="pass" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема: робот проходит стену полосами от пола до потолка">
+              <g stroke="#1F3444" stroke-width="1"><path d="M0 80H480M0 160H480M0 240H480M96 0V320M192 0V320M288 0V320M384 0V320"/></g>
+              <path class="lanes" pathLength="1" d="M24 330V-10H72V330H120V-10H168V330H216V-10H264V330H312V-10H360V330H408V-10H456V330" fill="none" stroke="#78CDEE" stroke-width="44"/>
+            </svg>
+          </div></div>
+          <figcaption>Схема: робот проходит стену полосами от пола до потолка</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <section class="band light"><div class="wrap">
-    <div class="split">
+    <div class="split top">
       <div><h2>Что мы делаем</h2><p class="lead">На объекте работает команда Робофрейма: оператор ведёт робота, инженер отвечает за качество. Заказчику не нужно покупать или арендовать технику и обучать людей: вы принимаете готовую работу.</p></div>
-      <div style="gap:.75rem">
-        <a class="card link" href="vidy-rabot.html#okraska-sten"><h3>Окраска стен</h3><p class="mut">Роботизированная окраска стен внутри помещений.</p><span class="more">Состав работ и требования →</span></a>
+      <div class="rows">
+        <a class="rowlink" href="vidy-rabot.html#okraska-sten"><span><b>Окраска стен</b><span class="rs">Роботизированная окраска стен внутри помещений.</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       </div>
     </div>
   </div></section>
@@ -76,18 +82,20 @@
   </div></section>
 
   <section class="band dark"><div class="wrap">
-    <div class="head"><h2>Как мы работаем</h2><a class="more" href="vidy-rabot.html#etapy">Этапы подробно →</a></div>
-    <ol class="short">
-      <li><b>Расчёт</b> Смотрим планировки и возвращаем цену за объём и график.</li>
-      <li><b>Мобилизация</b> Привозим технику и команду на объект.</li>
-      <li><b>Работа</b> Робот выполняет операцию под контролем оператора.</li>
-      <li><b>Приёмка</b> Сдаём объём по акту с отчётом.</li>
+    <div class="head"><h2>Как мы работаем</h2><a class="more" href="vidy-rabot.html#etapy">Этапы подробно<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+    <ol class="tl">
+      <li><h3>Расчёт</h3><p>Смотрим планировки и возвращаем цену за объём и график.</p></li>
+      <li><h3>Мобилизация</h3><p>Привозим технику и команду на объект.</p></li>
+      <li><h3>Работа</h3><p>Робот выполняет операцию под контролем оператора.</p></li>
+      <li><h3>Приёмка</h3><p>Сдаём объём по акту с отчётом.</p></li>
     </ol>
   </div></section>
 
-  <section class="band sig"><div class="wrap" style="padding-block:4rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
-    <div style="flex:1 1 24rem;display:flex;flex-direction:column;gap:.5rem"><h2>Начните с пилота на своём объекте</h2><p style="font-size:1.05rem">Пробный участок покажет качество и скорость до заключения договора на весь объём. <a href="vidy-rabot.html#pilot" style="font-weight:700">Условия пилота →</a></p></div>
-    <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
+  <section class="band light"><div class="wrap">
+    <div class="plate cta">
+      <div><h2>Начните с пилота на своём объекте</h2><p>Пробный участок покажет качество и скорость до заключения договора на весь объём. <a class="more" href="vidy-rabot.html#pilot">Условия пилота<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p></div>
+      <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
+    </div>
   </div></section>
 </main>
 
