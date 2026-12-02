@@ -1,34 +1,44 @@
-<section class="band night hero"><div class="wrap">
+  <section class="band night hero"><div class="wrap">
     <h1 style="max-width:54rem">Техника, которая работает на настоящей стройке</h1>
     <p class="lead">Промышленный робот, программа, которая знает каждый этаж, и люди, которые отвечают за результат.</p>
   </div></section>
 
   <section class="band light"><div class="wrap">
-    <div class="split" style="align-items:center"><div class="ph" style="min-height:20rem" hidden data-wait="photo">[ФОТО ИЛИ ВИДЕО РОБОТА В РАБОТЕ]</div>
-      <div><span class="lab" hidden data-wait="model">RF-[номер]</span><h2>Робот-маляр</h2><p class="lead">Манипулятор на мобильной платформе проезжает в стандартный дверной проём и красит стену на всю высоту этажа.</p>
-        <div class="tbl" hidden data-wait="specs"><table style="min-width:0">
-          <tr><th>Производительность</th><td class="num">[N] м² в смену</td></tr>
-          <tr><th>Высота окраски</th><td class="num">до [N] м</td></tr>
-          <tr><th>Питание</th><td class="num">[параметры]</td></tr>
-          <tr><th>Габариты и масса</th><td class="num">[параметры]</td></tr>
-        </table></div>
-      </div></div>
-  </div></section>
-
-  <section class="band dark"><div class="wrap">
-    <h2>Как робот понимает, где красить</h2>
+    <div><h2>Как проходит работа</h2><p class="lead" style="margin-top:.75rem" hidden data-wait="text">[На каком объекте или площадке снят пример. Внутренние испытания подписывать как испытания]</p></div>
+    <!-- Шаг = повторяемый блок: номер, заголовок, текст, фото или видео (необязательно) -->
     <div class="grid" style="gap:1.5rem">
-      <div class="step"><span class="n">01</span><h3>Модель этажа</h3><p class="mut">Загружаем планировки и получаем цифровую модель: стены, проёмы, высоты.</p></div>
-      <div class="step"><span class="n">02</span><h3>Сверка с фактом</h3><p class="mut">На месте робот сканирует помещение и подстраивает маршрут под реальные стены.</p></div>
-      <div class="step"><span class="n">03</span><h3>Журнал работ</h3><p class="mut">Программа записывает, что, где и когда окрашено. Из журнала собирается отчёт к акту.</p></div>
+      <div class="step dk"><span class="n">01</span><h3>Подготовка</h3><p class="mut">Загружаем планировки и получаем цифровую модель этажа: стены, проёмы, высоты.</p><div class="ph" hidden data-wait="photo">[ФОТО]</div></div>
+      <div class="step dk"><span class="n">02</span><h3>Сканирование помещения</h3><p class="mut">На месте робот сканирует помещение и подстраивает маршрут под реальные стены.</p><div class="ph" hidden data-wait="photo">[ФОТО]</div></div>
+      <div class="step dk"><span class="n">03</span><h3>Работа робота и оператора</h3><p class="mut">Робот выполняет операцию по маршруту. Оператор готовит помещение, запускает и контролирует работу.</p><div class="ph" hidden data-wait="photo">[ФОТО ИЛИ ВИДЕО]</div></div>
+      <div class="step dk"><span class="n">04</span><h3>Ручная доводка</h3><p class="mut">Участки, которые робот не обрабатывает, доделываются вручную.<span hidden data-wait="text"> [Какие участки и кто доделывает]</span></p><div class="ph" hidden data-wait="photo">[ФОТО]</div></div>
+      <div class="step dk"><span class="n">05</span><h3>Контроль качества</h3><p class="mut">Программа записывает, что, где и когда сделано. Из журнала собирается отчёт к акту.</p><div class="ph" hidden data-wait="photo">[ФОТО]</div></div>
     </div>
   </div></section>
 
-  <section class="band stone"><div class="wrap"><div class="split">
-    <div><h2>Люди рядом с роботом</h2><p class="lead">Робот не работает один. На объекте всегда наш оператор, а инженерная группа следит за сменой удалённо.</p></div>
+  <section class="band stone" hidden data-wait="photo"><div class="wrap">
+    <h2>Готовая поверхность</h2>
+    <figure class="shot"><div class="ph">[ФОТО ГОТОВОЙ ПОВЕРХНОСТИ]</div><figcaption class="lab">[Где снято. Если это испытательная площадка — так и подписать: «Испытания»]</figcaption></figure>
+  </div></section>
+
+  <section class="band stone" hidden data-wait="limits"><div class="wrap">
+    <div><h2>Ограничения</h2><p class="lead" style="margin-top:.75rem">Только подтверждённые значения.</p></div>
+    <div class="tbl"><table style="min-width:0">
+      <tr><th scope="row">Высота обработки</th><td class="num">[до N м]</td></tr>
+      <tr><th scope="row">Проходы и проёмы</th><td class="num">[минимальная ширина и высота]</td></tr>
+      <tr><th scope="row">Питание</th><td class="num">[параметры подключения]</td></tr>
+    </table></div>
+  </div></section>
+
+  <section class="band dark"><div class="wrap"><div class="split">
+    <div><h2>Люди рядом с роботом</h2><p class="lead">Робот не работает один. На объекте всегда наш оператор, а инженер отвечает за качество.</p></div>
     <div style="gap:.75rem">
-      <div class="card"><h3>Оператор</h3><p class="mut">Готовит помещение, заправляет краску, запускает и контролирует робота.</p></div>
+      <div class="card"><h3>Оператор</h3><p class="mut">Готовит помещение, запускает и контролирует робота.</p></div>
       <div class="card"><h3>Инженер</h3><p class="mut">Готовит маршруты, решает нештатные ситуации, отвечает за качество.</p></div>
       <div class="card"><h3>Безопасность</h3><p class="mut">Зона работы робота ограждена и обозначена.<span hidden data-wait="text"> [Сертификаты и допуски.]</span></p></div>
     </div>
   </div></div></section>
+
+  <section class="band sig"><div class="wrap" style="padding-block:4rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <div style="flex:1 1 24rem"><h2>Посмотрим ваш объект</h2></div>
+    <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
+  </div></section>

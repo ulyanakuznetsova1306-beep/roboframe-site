@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Робофрейм — роботизированная отделка для застройщиков</title>
-<meta name="description" content="Роботизированный строительный подрядчик. Окраска стен роботами в Москве и области: вы принимаете объём работ по акту, технику и операторов привозим мы.">
+<meta name="description" content="Роботизированный строительный подрядчик. Выполняем отделочные работы на объекте своей техникой и командой: вы принимаете объём по акту. Москва и Московская область.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Робофрейм">
 <meta property="og:title" content="Робофрейм — роботизированная отделка для застройщиков">
-<meta property="og:description" content="Роботизированный строительный подрядчик. Окраска стен роботами в Москве и области: вы принимаете объём работ по акту, технику и операторов привозим мы.">
+<meta property="og:description" content="Роботизированный строительный подрядчик. Выполняем отделочные работы на объекте своей техникой и командой: вы принимаете объём по акту. Москва и Московская область.">
 <meta property="og:url" content="https://ulyanakuznetsova1306-beep.github.io/roboframe-site/">
 <meta property="og:image" content="https://ulyanakuznetsova1306-beep.github.io/roboframe-site/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,117 +28,81 @@
 <a class="skip" href="#main">К содержимому</a>
 <header>
   <div class="in">
-    <a class="logo" href="index.html"><img class="full" src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм" width="283" height="30"><img class="mini" src="brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg" alt="Робофрейм" width="39" height="38"></a>
+    <a class="logo" href="index.html"><img class="full" src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм — на главную" width="283" height="30"><img class="mini" src="brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg" alt="Робофрейм — на главную" width="39" height="38"></a>
     <nav id="mainnav" aria-label="Основное меню">
-      <a href="index.html" aria-current="page">Главная</a>
-      <a href="zastroyshchikam.html">Застройщикам</a>
+      <a href="vidy-rabot.html">Виды работ</a>
       <a href="tehnologiya.html">Технология</a>
+      <a href="o-kompanii.html">О компании</a>
       <a href="kariera.html">Карьера</a>
+      <a href="#kontakty">Контакты</a>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainnav"><span></span></button>
-    <button class="btn" type="button" data-scroll="zayavka">Рассчитать объект</button>
+    <a class="btn" href="vidy-rabot.html#zayavka">Обсудить объект</a>
   </div>
 </header>
 
 <main id="main">
-<section class="band night hero">
+  <section class="band night hero">
     <div class="wrap">
       <div class="split">
         <div style="flex:1.1 1 24rem;gap:1.5rem">
-          <h1 id="hh">Отделку выполняют роботы. За результат отвечаем мы</h1>
-          <p class="lead" id="hp">Вы принимаете объём работ по акту, а не арендуете технику. Стартовая операция — окраска стен. Работаем в Москве и области.</p>
-          <div class="row"><button class="btn" type="button" data-scroll="zayavka">Рассчитать объект</button><button class="btn ghost" type="button" data-scroll="shagi">Как это работает</button></div>
+          <h1>Отделку выполняют роботы. За результат отвечаем мы</h1>
+          <p class="lead">Выполняем отделочные работы на вашем объекте своей техникой и командой. Вы принимаете объём работ по акту. Работаем в Москве и Московской области.</p>
+          <div class="row"><a class="btn" href="vidy-rabot.html#zayavka">Обсудить объект</a><a class="btn ghost" href="vidy-rabot.html">Виды работ</a></div>
         </div>
         <div class="frame"><div>
-          <!-- Когда появится видео с объекта: убрать hidden у блока ниже и удалить картинку со знаком -->
-          <div hidden data-wait="video"><span class="lab">[ВИДЕО С ОБЪЕКТА]</span><i></i><small>10–15 секунд, без звука</small></div>
+          <!-- Когда появится реальное фото или видео: убрать hidden у блока ниже и удалить картинку со знаком.
+               Видео ставить с обложкой и ручным запуском: <video controls preload="none" poster="..."> -->
+          <div hidden data-wait="video"><span class="lab">[ФОТО ИЛИ ВИДЕО С ОБЪЕКТА]</span></div>
           <img class="fmark" src="brand/ice-blue-znak-v-konture-dlya-temnogo-fona.svg" alt="" width="150" height="148"><i></i>
         </div></div>
       </div>
     </div>
-    <div class="plates">
-      <div class="sig" style="color:var(--graphite)"><span class="lab">Работаем сейчас</span><h2 class="h3">Окраска стен</h2><p hidden data-wait="numbers">[N] м² окрашено · [N] объектов · [N] роботов</p></div>
-      <div style="background:var(--ink2)"><span class="lab">На подходе</span><h2 class="h3">Шпаклевание и шлифование</h2><p class="mut">Запускаем по мере проверки технологии на объектах.</p></div>
-      <div class="white" style="color:var(--graphite)"><span class="lab" style="color:var(--steel)">Пилоты</span><h2 class="h3">Ищем партнёров</h2><p><a href="zastroyshchikam.html" style="font-weight:700">Условия для первых объектов →</a></p></div>
-    </div>
   </section>
 
-  <section class="band light"><div class="wrap"><div class="split">
-    <div><h2>Обычный субподряд. Только работают роботы</h2><p class="lead">Тот же договор, те же этапы и та же приёмка, что с любым отделочным подрядчиком. Технику, операторов и инженеров привозим мы.</p><div><a class="more" href="zastroyshchikam.html">Подробнее об условиях →</a></div></div>
-    <div style="gap:.75rem">
-      <div class="card"><div class="tick"><div><h3>Не нужно покупать робота</h3><p class="mut">Вы платите за принятые квадратные метры.</p></div></div></div>
-      <div class="card"><div class="tick"><div><h3>Не нужно арендовать технику</h3><p class="mut">Никаких машино-смен и простоев за ваш счёт.</p></div></div></div>
-      <div class="card"><div class="tick"><div><h3>Не нужно обучать людей</h3><p class="mut">На объекте работает наша команда операторов.</p></div></div></div>
-    </div>
-  </div></div></section>
-
-  <section class="band dark" id="shagi"><div class="wrap">
-    <h2>От расчёта до акта</h2>
-    <div class="grid" style="gap:1.5rem">
-      <div class="step"><span class="n">01</span><h3>Расчёт</h3><p class="mut">Смотрим планировки и ведомость отделки, возвращаем цену за объём и график по этажам.</p></div>
-      <div class="step"><span class="n">02</span><h3>Мобилизация</h3><p class="mut">Привозим роботов и команду, сверяем модель с фактическим состоянием стен.</p></div>
-      <div class="step"><span class="n">03</span><h3>Работа</h3><p class="mut">Робот красит, оператор контролирует, инженер на связи. Вы видите прогресс по помещениям.</p></div>
-      <div class="step"><span class="n">04</span><h3>Приёмка</h3><p class="mut">Сдаём объём по акту. К акту — отчёт по каждому помещению с фотографиями.</p></div>
+  <section class="band light"><div class="wrap">
+    <div class="split">
+      <div><h2>Что мы делаем</h2><p class="lead">На объекте работает команда Робофрейма: оператор ведёт робота, инженер отвечает за качество. Заказчику не нужно покупать или арендовать технику и обучать людей: вы принимаете готовую работу.</p></div>
+      <div style="gap:.75rem">
+        <a class="card link" href="vidy-rabot.html#okraska-sten"><h3>Окраска стен</h3><p class="mut">Роботизированная окраска стен внутри помещений.</p><span class="more">Состав работ и требования →</span></a>
+      </div>
     </div>
   </div></section>
 
-  <section class="band stone"><div class="wrap">
-    <div class="head"><h2>Робот, софт и люди</h2><a class="more" href="tehnologiya.html">Подробнее о технологии →</a></div>
-    <div class="grid">
-      <div class="card media"><div class="ph" hidden data-wait="photo">[ФОТО РОБОТА НА ЭТАЖЕ]</div><div class="tx"><span class="lab" hidden data-wait="model">RF-[номер]</span><h3>Робот-маляр</h3><p class="mut">Промышленный манипулятор на мобильной платформе.</p></div></div>
-      <div class="card media"><div class="ph" hidden data-wait="photo">[ЭКРАН ПРОГРАММЫ]</div><div class="tx"><h3>Цифровая модель этажа</h3><p class="mut">Строит маршрут по планировке и ведёт журнал работ.</p></div></div>
-      <div class="card media"><div class="ph" hidden data-wait="photo">[ФОТО ОПЕРАТОРА]</div><div class="tx"><h3>Операторы и инженеры</h3><p class="mut">Наш оператор на каждом объекте, инженеры на связи всю смену.</p></div></div>
-    </div>
+  <!-- Пока нет опубликованных проектов, здесь показывается результат с испытательной площадки -->
+  <section class="band stone" hidden data-wait="test-result"><div class="wrap">
+    <h2>Пример готовой поверхности</h2>
+    <figure class="shot"><div class="ph">[ФОТО ГОТОВОЙ ПОВЕРХНОСТИ]</div><figcaption class="lab">Испытательная площадка Робофрейма, не объект заказчика. [Что на фото: операция, площадь, дата]</figcaption></figure>
   </div></section>
 
-  <section class="band light" hidden data-wait="objects"><div class="wrap">
-    <h2>Объекты</h2>
-    <div class="grid">
-      <div class="card media"><div class="ph" style="background:var(--ink2)">[ВИДЕО С ОБЪЕКТА]</div><div class="tx"><span class="lab">Жилой комплекс · [город]</span><h3>[Название ЖК]</h3><p class="mut">Окраска стен, [N] м², для [застройщик].</p><span class="st">ПРИНЯТО</span></div></div>
-      <div class="card media"><div class="ph" style="background:var(--ink2)">[ВИДЕО С ОБЪЕКТА]</div><div class="tx"><span class="lab">Жилой комплекс · [город]</span><h3>[Название ЖК]</h3><p class="mut">Окраска стен, [N] м², для [застройщик].</p><span class="st w">В РАБОТЕ</span></div></div>
-      <div class="card" style="background:var(--graphite);color:var(--white);justify-content:space-between;gap:1.5rem;min-height:19rem"><h3 style="font-size:1.8rem">Здесь может быть ваш этаж</h3><div><button class="btn" type="button" data-scroll="zayavka">Обсудить пилот</button></div></div>
-    </div>
-    <div class="row lab" style="gap:.75rem 2rem;border-top:1px solid var(--rule);padding-top:1.5rem"><span>С нами работают:</span><span>[логотип]</span><span>[логотип]</span><span>[логотип]</span></div>
-  </div></section>
-
-  <section class="band white" hidden data-wait="press"><div class="wrap">
-    <h2>О нас пишут и мы пишем</h2>
-    <div class="grid" style="gap:1.5rem">
-      <div class="news"><span class="lab">[Издание] · [дата]</span><h3>[Заголовок публикации о компании]</h3></div>
-      <div class="news"><span class="lab">Статья · [дата]</span><h3>[Сколько стоит окраска этажа роботом и из чего складывается цена]</h3></div>
-      <div class="news"><span class="lab">Разбор · [дата]</span><h3>[Первый пилот: что получилось и что переделали]</h3></div>
-    </div>
+  <section class="band dark"><div class="wrap">
+    <div class="head"><h2>Как мы работаем</h2><a class="more" href="vidy-rabot.html#etapy">Этапы подробно →</a></div>
+    <ol class="short">
+      <li><b>Расчёт</b> Смотрим планировки и возвращаем цену за объём и график.</li>
+      <li><b>Мобилизация</b> Привозим технику и команду на объект.</li>
+      <li><b>Работа</b> Робот выполняет операцию под контролем оператора.</li>
+      <li><b>Приёмка</b> Сдаём объём по акту с отчётом.</li>
+    </ol>
   </div></section>
 
   <section class="band sig"><div class="wrap" style="padding-block:4rem;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
-    <div style="flex:1 1 24rem;display:flex;flex-direction:column;gap:.5rem"><h2>Оператор строительного робота</h2><p style="font-size:1.05rem">Опыт в стройке не нужен, обучаем сами.</p></div>
-    <a class="btn ink" href="kariera.html">Про работу оператора</a>
+    <div style="flex:1 1 24rem;display:flex;flex-direction:column;gap:.5rem"><h2>Начните с пилота на своём объекте</h2><p style="font-size:1.05rem">Пробный участок покажет качество и скорость до заключения договора на весь объём. <a href="vidy-rabot.html#pilot" style="font-weight:700">Условия пилота →</a></p></div>
+    <a class="btn ink" href="vidy-rabot.html#zayavka">Обсудить объект</a>
   </div></section>
 </main>
 
-<section class="band dark" id="zayavka"><div class="wrap"><div class="split">
-  <div><h2>Расскажите про объект</h2><p class="lead">Где строите и что нужно сделать. Оценим, подходит ли объём под нашу технику, и вернёмся с расчётом.</p><p class="lab" style="margin-top:.5rem" hidden data-wait="contacts">[Имя менеджера] · [телефон] · [почта]</p></div>
-  <div>
-    <form id="lead" novalidate>
-      <input type="hidden" name="topic" value="lead">
-      <label>Имя<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><small class="ferr" id="e-name" hidden></small></label>
-      <label>Компания<input id="f-company" name="company" type="text" autocomplete="organization"></label>
-      <label>Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone"><small class="ferr" id="e-phone" hidden></small></label>
-      <label>Почта<input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><small class="ferr" id="e-email" hidden></small></label>
-      <label class="full">Объект и объём работ<textarea id="f-message" name="message" rows="4"></textarea></label>
-      <label class="hp" aria-hidden="true">Не заполняйте это поле<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-      <div class="full check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><span><label for="f-consent" style="display:inline;font-size:inherit;color:inherit">Я даю</label> <a href="politika.html#soglasie">согласие на обработку персональных данных</a> и принимаю <a href="politika.html">политику конфиденциальности</a>.</span><small class="ferr" id="e-consent" hidden></small></div>
-      <div class="full"><button class="btn" type="submit">Отправить</button></div>
-    </form>
-    <p id="fnote" role="alert" hidden></p>
-    <div id="sent" role="status" tabindex="-1" hidden><b>Заявка отправлена.</b> Мы свяжемся с вами по указанному телефону.</div>
+<footer id="kontakty"><div class="wrap">
+  <div class="fcol">
+    <a class="logo" href="index.html"><img src="brand/ice-blue-s-podpisyu-dlya-temnogo-fona.svg" alt="Робофрейм, роботизированный строительный подрядчик" width="283" height="37"></a>
+    <div class="fcontacts"><h3>Отдел продаж</h3><p class="contact"><span class="todo">[ТЕЛЕФОН ОТДЕЛА ПРОДАЖ]</span></p><p class="contact"><span class="todo">[ПОЧТА ОТДЕЛА ПРОДАЖ]</span></p></div>
   </div>
-</div></div></section>
-
-<footer><div class="wrap">
-  <a class="logo" href="index.html"><img src="brand/ice-blue-s-podpisyu-dlya-temnogo-fona.svg" alt="Робофрейм, роботизированный строительный подрядчик" width="283" height="37"></a>
-  <nav aria-label="Меню в подвале"><a href="zastroyshchikam.html">Застройщикам</a><a href="tehnologiya.html">Технология</a><a href="kariera.html">Карьера</a><a href="politika.html">Политика конфиденциальности</a></nav>
-  <div class="req"><span>ООО «[НАЗВАНИЕ]» · ИНН [ИНН] · ОГРН [ОГРН]</span><span>[ЮРИДИЧЕСКИЙ АДРЕС] · [ПОЧТА]</span><span>© 2026</span></div>
+  <nav aria-label="Меню в подвале"><a href="vidy-rabot.html">Виды работ</a><a href="tehnologiya.html">Технология</a><a href="o-kompanii.html">О компании</a><a href="kariera.html">Карьера</a></nav>
+  <div class="req">
+    <span>ООО «<span class="todo">[НАЗВАНИЕ]</span>» · ИНН <span class="todo">[ИНН]</span> · ОГРН <span class="todo">[ОГРН]</span></span>
+    <span><span class="todo">[ЮРИДИЧЕСКИЙ АДРЕС]</span></span>
+    <span class="flinks"><a href="#" hidden data-wait="card">Карточка предприятия</a><a href="politika.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку данных</a></span>
+    <span>© 2026</span>
+  </div>
 </div></footer>
 
 <div id="cookie" role="region" aria-label="Файлы cookie" hidden>
