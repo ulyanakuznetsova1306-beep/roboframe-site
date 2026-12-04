@@ -538,3 +538,6 @@ nav a{transition:border-color .2s}
 #otchet .doc,#vedomost .doc{max-width:52rem}
 .split>h2{flex:1 1 20rem}
 .split>.pline,.split>.fields{flex:1.4 1 28rem}
+html.gl3d .hero.home .stage-gl::after{background:linear-gradient(90deg,rgba(10,20,29,.94) 0,rgba(10,20,29,.86) 38%,rgba(10,20,29,0) 62%)}
+html.gl3d .hero.home .htext .lead{max-width:31rem}
+@media (max-width:36rem){#otchet .doc .tbl table{min-width:0;font-size:.85rem}#otchet .doc td,#otchet .doc th{padding-inline:.75rem .25rem}#otchet .doc th{font-size:.62rem;letter-spacing:.04em}.doc .docnote{padding-inline:1rem}.dochead{padding-inline:1rem}}
