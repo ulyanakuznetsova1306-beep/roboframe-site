@@ -134,7 +134,7 @@ def contacts_block():
       <dl class="reqs">
         <dt>Реквизиты</dt><dd>ООО «{E(c['name'])}»</dd>
         <dd>ИНН {E(c['inn'])}, КПП {E(c['kpp'])}, ОГРН {E(c['ogrn'])}</dd>
-        <dd>Юридический адрес: {E(c['address'])}.</dd>
+        <dd>Юридический адрес — {E(c['address'])}.</dd>
       </dl>
     </div>"""
 
