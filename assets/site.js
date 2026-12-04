@@ -94,11 +94,16 @@ var SITE = {
   var form = document.getElementById('lead');
 
   /* тема заявки: «Расчёт работ» или «Пилот». Меняется кнопкой «Обсудить пилот», адресом ?tema=pilot и вручную */
+  /* вместе с темой меняются заголовок, подсказка, кнопка и подтверждение: у них data-raschet / data-pilot */
+  function topicTexts(t) {
+    [].forEach.call(document.querySelectorAll('#zayavka [data-' + t + ']'), function (n) { n.textContent = n.getAttribute('data-' + t); });
+  }
   function setTopic(t) {
     if (!form) return;
     var r = form.querySelector('input[type=radio][name=topic][value="' + t + '"]');
-    if (r) r.checked = true;
+    if (r) { r.checked = true; topicTexts(t); }
   }
+  if (form) form.addEventListener('change', function (e) { if (e.target.name === 'topic') topicTexts(e.target.value); });
   if (/[?&]tema=pilot\b/.test(location.search)) setTopic('pilot');
 
   /* кнопки, которые прокручивают к блоку на этой же странице */
@@ -129,14 +134,14 @@ var SITE = {
     var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); };
 
     var checks = {
-      company: function () { return kind !== 'lead' || show('company', el('company').value.trim().length >= 2 ? '' : 'Укажите название компании.'); },
+      company: function () { return kind !== 'lead' || show('company', el('company').value.trim().length >= 2 ? '' : 'Укажите компанию.'); },
       name: function () { return kind !== 'vacancy' || show('name', el('name').value.trim().length >= 2 ? '' : 'Укажите имя.'); },
       contact: function () {
         var p = el('phone').value.trim(), m = el('email').value.trim(), ok = true;
-        ok = show('phone', p && !phoneOk(p) ? 'Проверьте телефон: нужно не меньше 10 цифр.' : '') && ok;
-        ok = show('email', m && !emailOk(m) ? 'Проверьте адрес почты.' : '') && ok;
+        ok = show('phone', p && !phoneOk(p) ? 'Проверьте номер телефона.' : '') && ok;
+        ok = show('email', m && !emailOk(m) ? 'Проверьте адрес электронной почты.' : '') && ok;
         var none = !p && !m;
-        hint.textContent = none ? 'Укажите телефон или почту: нужен хотя бы один контакт.' : hintText;
+        hint.textContent = none ? 'Оставьте телефон или электронную почту.' : hintText;
         hint.classList.toggle('bad', none);
         if (none) { el('phone').setAttribute('aria-invalid', 'true'); el('email').setAttribute('aria-invalid', 'true'); }
         return ok && !none;
@@ -145,11 +150,11 @@ var SITE = {
         var f = el('file'), file = f.files && f.files[0];
         if (!file) return show('file', '');
         var ext = (file.name.split('.').pop() || '').toLowerCase(), allowed = f.dataset.ext.split(',');
-        if (allowed.indexOf(ext) < 0) return show('file', 'Этот тип файла не подходит. Можно: ' + allowed.join(', ').toUpperCase().replace('JPG, JPEG', 'JPG') + '.');
-        if (file.size > SITE.MAX_FILE_MB * 1024 * 1024) return show('file', 'Файл больше ' + SITE.MAX_FILE_MB + ' МБ. Выберите файл поменьше.');
+        if (allowed.indexOf(ext) < 0) return show('file', 'Выберите файл одного из указанных форматов.');
+        if (file.size > SITE.MAX_FILE_MB * 1024 * 1024) return show('file', 'Файл превышает ' + SITE.MAX_FILE_MB + ' МБ.');
         return show('file', '');
       },
-      consent: function () { return show('consent', el('consent').checked ? '' : 'Отметьте согласие: без него мы не можем принять обращение.'); }
+      consent: function () { return show('consent', el('consent').checked ? '' : 'Подтвердите согласие на обработку данных для отправки формы.'); }
     };
     var focusOf = { company: 'company', name: 'name', contact: 'phone', file: 'file', consent: 'consent' };
 
@@ -191,12 +196,12 @@ var SITE = {
       data.set('page', location.pathname);
       data.set('consent_at', new Date().toISOString());
 
-      btn.disabled = true; btn.textContent = 'Отправляем…';
+      var btnText = btn.textContent; btn.disabled = true; btn.textContent = 'Отправляем…';
       fetch(SITE.FORM_ENDPOINT, { method: 'POST', body: data })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); done(); })
         .catch(function () {
-          say('Не получилось отправить. Проверьте интернет и попробуйте ещё раз: всё, что вы ввели, осталось в полях.', true);
-          btn.disabled = false; btn.textContent = 'Отправить';
+          say('Отправка прервалась. Попробуйте ещё раз или свяжитесь с нами по контактам на сайте.', true);
+          btn.disabled = false; btn.textContent = btnText;
         });
     });
   }

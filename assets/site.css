@@ -522,3 +522,19 @@ nav a{transition:border-color .2s}
 /* голубая плашка: сетка внутри */
 .plate.cta{background-image:linear-gradient(rgba(14,26,37,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(14,26,37,.09) 1px,transparent 1px);background-size:3rem 3rem;background-position:-1px -1px}
 @media (prefers-reduced-motion:reduce){.strike s::after,.tl li::after{transition:none!important;transform:none!important}.strike li.yes.rv-wait{opacity:1;transform:none}}
+
+/* ---- тексты от 3 декабря 2026 ---- */
+.ftag{color:var(--mute);font-size:.92rem;max-width:22rem;margin:0}
+.doc .docnote{margin:0;padding:1rem 1.75rem 1.4rem;color:var(--steel);font-size:.95rem;border-top:1px solid var(--concrete2)}
+.doc .tbl table{min-width:28rem}
+.reqs{margin:.5rem 0 0;padding-top:1rem;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;color:var(--mute)}
+.reqs dt{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+.reqs dd{margin:0}
+.hero .aud{color:var(--mute);margin:0}
+.pline{display:flex;flex-direction:column;gap:1rem;max-width:46rem}
+.pline p{color:var(--steel)}
+.dark .pline p{color:var(--mute)}
+.plate.result p{font-size:1.05rem}
+#otchet .doc,#vedomost .doc{max-width:52rem}
+.split>h2{flex:1 1 20rem}
+.split>.pline,.split>.fields{flex:1.4 1 28rem}
