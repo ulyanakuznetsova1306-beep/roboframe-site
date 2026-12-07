@@ -10,7 +10,7 @@ var SITE = {
   METRIKA_ID: 0,
 
   // Цели Метрики: по одной на каждую успешную отправку.
-  GOALS: { raschet: 'zayavka_raschet', pilot: 'zayavka_pilot', vakansiya: 'otklik_vakansiya' },
+  GOALS: { obekt: 'zayavka_obekt', vakansiya: 'otklik_vakansiya' },
 
   // Наибольший размер вложения, МБ.
   MAX_FILE_MB: 10
@@ -93,24 +93,11 @@ var SITE = {
 
   var form = document.getElementById('lead');
 
-  /* тема заявки: «Расчёт работ» или «Пилот». Меняется кнопкой «Обсудить пилот», адресом ?tema=pilot и вручную */
-  /* вместе с темой меняются заголовок, подсказка, кнопка и подтверждение: у них data-raschet / data-pilot */
-  function topicTexts(t) {
-    [].forEach.call(document.querySelectorAll('#zayavka [data-' + t + ']'), function (n) { n.textContent = n.getAttribute('data-' + t); });
-  }
-  function setTopic(t) {
-    if (!form) return;
-    var r = form.querySelector('input[type=radio][name=topic][value="' + t + '"]');
-    if (r) { r.checked = true; topicTexts(t); }
-  }
-  if (form) form.addEventListener('change', function (e) { if (e.target.name === 'topic') topicTexts(e.target.value); });
-  if (/[?&]tema=pilot\b/.test(location.search)) setTopic('pilot');
-
   /* кнопки, которые прокручивают к блоку на этой же странице */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-scroll]'); if (!b) return;
     var el = document.getElementById(b.dataset.scroll); if (!el) return;
-    if (b.dataset.topic) setTopic(b.dataset.topic);
+    e.preventDefault();
     if (window.rfScrollTo) window.rfScrollTo(el); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     var first = el.querySelector('input[type=text]:not([tabindex="-1"])');
     if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, reduce ? 0 : 500);
@@ -134,27 +121,28 @@ var SITE = {
     var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); };
 
     var checks = {
-      company: function () { return kind !== 'lead' || show('company', el('company').value.trim().length >= 2 ? '' : 'Укажите компанию.'); },
-      name: function () { return kind !== 'vacancy' || show('name', el('name').value.trim().length >= 2 ? '' : 'Укажите имя.'); },
+      company: function () { return kind !== 'lead' || show('company', el('company').value.trim().length >= 2 ? '' : 'Укажите компанию'); },
+      name: function () { return kind !== 'vacancy' || show('name', el('name').value.trim().length >= 2 ? '' : 'Укажите имя'); },
       contact: function () {
         var p = el('phone').value.trim(), m = el('email').value.trim(), ok = true;
-        ok = show('phone', p && !phoneOk(p) ? 'Проверьте номер телефона.' : '') && ok;
-        ok = show('email', m && !emailOk(m) ? 'Проверьте адрес электронной почты.' : '') && ok;
+        ok = show('phone', p && !phoneOk(p) ? 'Проверьте номер телефона' : '') && ok;
+        ok = show('email', m && !emailOk(m) ? 'Проверьте адрес почты' : '') && ok;
         var none = !p && !m;
-        hint.textContent = none ? 'Оставьте телефон или электронную почту.' : hintText;
+        hint.textContent = none ? 'Укажите телефон или почту' : hintText;
         hint.classList.toggle('bad', none);
         if (none) { el('phone').setAttribute('aria-invalid', 'true'); el('email').setAttribute('aria-invalid', 'true'); }
         return ok && !none;
       },
       file: function () {
-        var f = el('file'), file = f.files && f.files[0];
+        var f = el('file'); if (!f) return true;
+        var file = f.files && f.files[0];
         if (!file) return show('file', '');
         var ext = (file.name.split('.').pop() || '').toLowerCase(), allowed = f.dataset.ext.split(',');
-        if (allowed.indexOf(ext) < 0) return show('file', 'Выберите файл одного из указанных форматов.');
-        if (file.size > SITE.MAX_FILE_MB * 1024 * 1024) return show('file', 'Файл превышает ' + SITE.MAX_FILE_MB + ' МБ.');
+        if (allowed.indexOf(ext) < 0) return show('file', 'Выберите PDF или DOCX до 10 МБ');
+        if (file.size > SITE.MAX_FILE_MB * 1024 * 1024) return show('file', 'Выберите PDF или DOCX до 10 МБ');
         return show('file', '');
       },
-      consent: function () { return show('consent', el('consent').checked ? '' : 'Подтвердите согласие на обработку данных для отправки формы.'); }
+      consent: function () { return show('consent', el('consent').checked ? '' : 'Подтвердите согласие'); }
     };
     var focusOf = { company: 'company', name: 'name', contact: 'phone', file: 'file', consent: 'consent' };
 
@@ -168,12 +156,14 @@ var SITE = {
       fname.textContent = file ? file.name : 'Файл не выбран';
       fclear.hidden = !file;
     };
-    el('file').addEventListener('change', function () { fileUi(); checks.file(); });
-    fclear.addEventListener('click', function () { el('file').value = ''; fileUi(); checks.file(); el('file').focus(); });
+    if (el('file')) {
+      el('file').addEventListener('change', function () { fileUi(); checks.file(); });
+      fclear.addEventListener('click', function () { el('file').value = ''; fileUi(); checks.file(); el('file').focus(); });
+    }
     el('consent').addEventListener('change', checks.consent);
 
     var say = function (text, bad) { note.textContent = text; note.hidden = !text; note.classList.toggle('bad', !!bad); };
-    var topic = function () { return kind === 'vacancy' ? 'vakansiya' : (form.querySelector('input[name=topic]:checked') || {}).value || 'raschet'; };
+    var topic = function () { return kind === 'vacancy' ? 'vakansiya' : 'obekt'; };
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -192,7 +182,7 @@ var SITE = {
       var data = new FormData(form);
       data.delete('website');
       data.set('topic', topic());
-      data.set('topic_title', { raschet: 'Расчёт работ', pilot: 'Пилот', vakansiya: 'Отклик на вакансию' }[topic()]);
+      data.set('topic_title', { obekt: 'Обращение по объекту', vakansiya: 'Отклик на вакансию' }[topic()]);
       data.set('page', location.pathname);
       data.set('consent_at', new Date().toISOString());
 

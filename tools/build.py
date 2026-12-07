@@ -34,20 +34,14 @@ CARD_FILE = ''       # файл карточки предприятия, нап�
 TEST_RESULT = dict(photo='', caption='[Что на фото: операция, площадь, дата]')
 
 # ====================== ВИДЫ РАБОТ ======================
-# Поля: slug, name, short (карточка на главной), text (блок на «Видах работ»), result (к приёмке), old (старые якоря)
+# Поля: slug (якорь на «Видах работ»), name, short (одна фраза в карточке), old (старые якоря)
 WORKS = [
-    dict(slug='shpaklevanie', name='Шпаклевание стен и потолков',
-         short='Наносим и выравниваем слой на подготовленном основании под согласованную отделку.',
-         text='Проверяем основание, уточняем материал и требования к поверхности. Наносим и выравниваем шпаклёвку. По углам, откосам и примыканиям заранее согласуем способ обработки.',
-         result='Поверхность с выполненным шпаклёвочным слоем по согласованным требованиям к этапу.'),
-    dict(slug='shlifovanie', name='Шлифование стен и потолков',
-         short='Обрабатываем высохшую шпаклёвку. Проверяем плоскости, переходы и примыкания перед следующим этапом.',
-         text='Шлифуем высохшую шпаклёвку. На открытых плоскостях робот ведёт инструмент по заданной траектории. Доводку краёв и участков вокруг выводов коммуникаций включаем в состав работ по согласованию.',
-         result='Отшлифованная поверхность, проверенная по согласованным критериям. Порядок обеспыливания и подготовки к следующему покрытию указываем в предложении.'),
-    dict(slug='okraska', name='Окраска стен и потолков', old=['okraska-sten'],
-         short='Наносим краску в согласованное число слоёв. Осматриваем высохшее покрытие и примыкания перед сдачей.',
-         text='Согласуем материал, цвет, число слоёв и требования к готовому покрытию. На доступных плоскостях краску наносит робот. По контуру проёмов, в нишах и примыканиях выполняем согласованный ручной прокрас.',
-         result='Готовое покрытие после высыхания. Сверяем цвет, фактуру и равномерность, проверяем границы окраски и примыкания.'),
+    dict(slug='shpaklevanie', name='Шпаклевание',
+         short='Наносим и выравниваем слой на подготовленном основании под согласованную отделку.'),
+    dict(slug='shlifovanie', name='Шлифование',
+         short='Обрабатываем высохшую шпаклёвку. Проверяем плоскости, переходы и примыкания перед следующим этапом.'),
+    dict(slug='okraska', name='Окраска', old=['okraska-sten'],
+         short='Наносим краску в согласованное число слоёв. Осматриваем высохшее покрытие и примыкания перед сдачей.'),
 ]
 
 # ====================== ПРОЕКТЫ ======================
@@ -64,18 +58,13 @@ PROJECTS = [
 ]
 
 # ====================== ВАКАНСИИ ======================
-# Поля: slug, published, title, short, tasks, reqs, place, schedule, terms (списки или строки)
+# Поля: slug, published, title, short (карточка), shift (как проходит смена), reqs, terms
 VACANCIES = [
     dict(slug='operator', published=True, title='Оператор строительного робота',
-         short='Для специалиста с опытом внутренней отделки. Работа на объектах Москвы и Московской области, полная занятость. Управлению строительным роботом обучаем.',
-         lead='Ищем специалиста по внутренней отделке для работы с промышленным роботом. Нужно готовить рабочую зону, вести шпаклевание, шлифование или окраску и оценивать качество готовой поверхности.',
-         tasks=['Подготовить участок, материал и оборудование к смене. Проверить готовность поверхности.',
-                'Задать участок обработки с планшета, запустить робота и контролировать операцию.',
-                'Осмотреть плоскости и примыкания, выполнить согласованную доводку и зафиксировать выполненный объём.',
-                'Очистить оборудование после работы и передать инженеру информацию о сбоях и замечаниях.'],
-         reqs='Опыт внутренней отделки на строительных объектах от трёх лет. Важно понимать последовательность малярных работ, оценивать основание и пользоваться планшетом. Опыт работы с окрасочным аппаратом или механизированной подачей смеси будет преимуществом.',
-         place='Москва и Московская область, полная занятость',
-         terms='Полная занятость по трудовому договору. Объекты в Москве и Московской области. Обучаем работе с оборудованием. График, объект и оплату обсудим на первом разговоре.'),
+         short='Работа для специалистов по внутренней отделке. Объекты в Москве и Московской области. Работе с роботом обучаем.',
+         shift='Готовите оборудование и материал, задаёте участок обработки и запускаете робота. Во время работы следите за проходом и проверяете поверхность. В конце смены очищаете оборудование и передаёте инженеру замечания.',
+         reqs='Опыт внутренней отделки на строительных объектах от трёх лет. Работе с роботом обучаем. Опыт работы с окрасочным оборудованием будет преимуществом.',
+         terms='Полная занятость, трудовой договор. Объекты в Москве и Московской области.'),
 ]
 # =========================================================
 
@@ -119,39 +108,26 @@ def row(label, value, demo=False):
     return '<div class="frow"%s><dt>%s</dt><dd>%s</dd></div>' % ('' if vis else W(), E(label), body)
 
 
+def tel(v):
+    return ''.join(c for c in v if c.isdigit() or c == '+')
+
+
 def sales_contacts():
-    ph = '<a href="tel:%s">%s</a>' % (''.join(c for c in SALES_PHONE if c.isdigit() or c == '+'), E(SALES_PHONE)) if SALES_PHONE else '<span class="todo">[ТЕЛЕФОН ОТДЕЛА ПРОДАЖ]</span>'
-    em = '<a href="mailto:%s">%s</a>' % (E(SALES_EMAIL), E(SALES_EMAIL)) if SALES_EMAIL else '<span class="todo">[ПОЧТА ОТДЕЛА ПРОДАЖ]</span>'
-    return '<h3>Связаться с нами</h3><p class="contact">%s</p><p class="contact">%s</p>' % (ph, em)
+    return ('<h3>Контакты</h3><p class="contact"><a href="tel:%s">%s</a></p><p class="contact"><a href="mailto:%s">%s</a></p>'
+            % (tel(SALES_PHONE), E(SALES_PHONE), E(SALES_EMAIL), E(SALES_EMAIL)))
 
 
 def contacts_block():
     c = COMPANY
-    tel = ''.join(ch for ch in SALES_PHONE if ch.isdigit() or ch == '+')
     return f"""<div class="plate ink">
-      <p class="contact"><a href="tel:{tel}">{E(SALES_PHONE)}</a></p>
+      <p class="contact"><a href="tel:{tel(SALES_PHONE)}">{E(SALES_PHONE)}</a></p>
       <p class="contact"><a href="mailto:{E(SALES_EMAIL)}">{E(SALES_EMAIL)}</a></p>
       <dl class="reqs">
-        <dt>Реквизиты</dt><dd>ООО «{E(c['name'])}»</dd>
-        <dd>ИНН {E(c['inn'])}, КПП {E(c['kpp'])}, ОГРН {E(c['ogrn'])}</dd>
+        <dt>Реквизиты</dt>
+        <dd>ООО «{E(c['name'])}». ИНН {E(c['inn'])}. КПП {E(c['kpp'])}. ОГРН {E(c['ogrn'])}.</dd>
         <dd>Юридический адрес — {E(c['address'])}.</dd>
       </dl>
     </div>"""
-
-
-# ---------- образец ведомости приёмки. Данные условные ----------
-VED_ROWS = [('Зал 01', 'Стены', 'Шпаклевание', '42,0'), ('Зал 01', 'Стены', 'Шлифование', '42,0'),
-            ('Зал 01', 'Стены', 'Окраска, два слоя', '42,0'), ('Зал 01', 'Потолок', 'Окраска, два слоя', '18,0')]
-REPORT = """    <div class="doc">
-      <div class="dochead"><b>Образец ведомости</b><span>Данные условные</span></div>
-      <div class="tbl"><table>
-        <thead><tr><th scope="col">Помещение</th><th scope="col">Поверхность</th><th scope="col">Работа</th><th scope="col" class="num">Принято, м²</th></tr></thead>
-        <tbody>
-%s
-        </tbody>
-      </table></div>
-      <p class="docnote">В примере окрашено 60,0 м² стен и потолка. Шпаклевание и шлифование этих же стен указаны отдельными позициями.</p>
-    </div>""" % '\n'.join('          <tr><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td></tr>' % r for r in VED_ROWS)
 
 
 # ---------- повторяемые блоки ----------
@@ -161,16 +137,8 @@ def work_card(w):
 
 
 def work_block(w, i):
-    band = 'light' if i % 2 == 0 else 'white'
     old = ''.join('<span id="%s"></span>' % o for o in w.get('old', []))
-    return f'''  <!-- ВИД РАБОТ: повторяемый блок -->
-  <section class="band {band}" id="{w['slug']}">{old}<div class="wrap"><div class="split top">
-    <div><h2>{E(w['name'])}</h2><p class="lead">{E(w['text'])}</p></div>
-    <dl class="fields">
-      {row('К приёмке', w['result'])}
-    </dl>
-  </div></div></section>
-'''
+    return '      <div id="%s" class="work">%s<h3>%s</h3><p>%s</p></div>' % (w['slug'], old, E(w['name']), E(w['short']))
 
 
 def project_card(p):
@@ -220,14 +188,13 @@ def vacancy_card(v):
 def vacancy_page(v):
     return f'''  <section class="band night hero"><div class="wrap">
     <h1>{E(v['title'])}</h1>
-    <p class="lead">{E(v['lead'])}</p>
-    <div class="row"><button class="btn" type="button" data-scroll="zayavka">Откликнуться</button></div>
+    <div class="row"><a class="btn" href="#zayavka" data-scroll="zayavka">Откликнуться</a></div>
   </div></section>
 
   <section class="band light"><div class="wrap">
     <dl class="fields wide">
-      {row('Что предстоит делать', v['tasks'])}
-      {row('Что потребуется', v['reqs'])}
+      {row('Как проходит смена', v['shift'])}
+      {row('Что нужно на входе', v['reqs'])}
       {row('Условия', v['terms'])}
     </dl>
     <p><a class="more back" href="kariera.html">{ARR}Все вакансии</a></p>
@@ -255,48 +222,35 @@ def home_result():
 
 # ---------- формы ----------
 def form_html(kind, vacancy=''):
-    """Текст, который меняется вместе с темой заявки, лежит в data-raschet / data-pilot."""
-    def sw(tag, attrs, raschet, pilot):
-        return '<%s%s data-raschet="%s" data-pilot="%s">%s</%s>' % (tag, attrs, E(raschet), E(pilot), raschet, tag)
-    agree = 'по моему обращению' if kind == 'lead' else 'для рассмотрения отклика'
+    agree, anchor = ('по моему обращению', 'obekt') if kind == 'lead' else ('для рассмотрения отклика', 'otklik')
     consent = ('<div class="full check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">'
-               '<span><label for="f-consent" class="inl">Даю</label> <a href="soglasie.html">согласие на обработку персональных данных</a> ' + agree + '.</span>'
-               '<small class="ferr" id="e-consent" hidden></small></div>')
+               '<span><label for="f-consent" class="inl">Даю</label> <a href="soglasie.html#%s">согласие на обработку персональных данных</a> %s.</span>'
+               '<small class="ferr" id="e-consent" hidden></small></div>') % (anchor, agree)
     trap = '<label class="hp" aria-hidden="true">Не заполняйте это поле<input name="website" type="text" tabindex="-1" autocomplete="off"></label>'
     contact = ('<label>Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone e-contact"><small class="ferr" id="e-phone" hidden></small></label>\n'
                '      <label>Электронная почта<input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email e-contact"><small class="ferr" id="e-email" hidden></small></label>\n'
                '      <p class="full fhint" id="e-contact">Достаточно телефона или электронной почты.</p>')
     if kind == 'lead':
-        head = (sw('h2', '', 'Запросить расчёт работ', 'Предложить участок для пилота') +
-                sw('p', ' class="lead"', 'Укажите объект, нужные операции, площадь и сроки. Если есть план или ведомость отделки, приложите их к заявке.',
-                   'Опишите участок, какую операцию хотите проверить и когда помещение будет готово. Мы свяжемся с вами, чтобы обсудить условия пилота.'))
-        fields = f'''<fieldset class="full topic"><legend>Тема</legend>
-        <label><input type="radio" name="topic" value="raschet" checked> Расчёт работ</label>
-        <label><input type="radio" name="topic" value="pilot"> Пилот</label>
-      </fieldset>
-      <label class="full">Компания<input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company"><small class="ferr" id="e-company" hidden></small></label>
+        head = ('<h2>Обсудить объект</h2><p class="lead">Укажите, где находится объект, какие работы нужны и когда будет готов участок. Если знаете примерный объём, добавьте его.</p>')
+        fields = f'''<label class="full">Компания<input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company"><small class="ferr" id="e-company" hidden></small></label>
       {contact}
-      <label class="full">Комментарий об объекте<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Город, вид работ, площадь и сроки. По желанию.</small></label>
-      <div class="full ffile"><label for="f-file">План или ведомость</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.xlsx,.jpg,.jpeg,.png" data-ext="pdf,xlsx,jpg,jpeg,png" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>'''+CROSS+'''</button></div><small class="fhint" id="h-file">Один файл PDF, XLSX, JPG или PNG, до 10 МБ. По желанию.</small><small class="ferr" id="e-file" hidden></small></div>'''
-        button = sw('button', ' class="btn" type="submit"', 'Запросить расчёт', 'Отправить заявку на пилот')
-        done = sw('span', '', 'Запрос получен. Свяжемся по указанному контакту, чтобы уточнить данные для расчёта.',
-                  'Заявка на пилот получена. Свяжемся с вами и обсудим участок, материал и критерии оценки.')
-        extra = ''
+      <label class="full">Где находится объект?<input id="f-place" name="place" type="text" autocomplete="off"></label>
+      <label class="full">О работах<textarea id="f-message" name="message" rows="4" aria-describedby="h-message"></textarea><small class="fhint" id="h-message">Вид работ, примерная площадь, срок готовности участка</small></label>'''
+        button = '<button class="btn" type="submit">Отправить заявку</button>'
+        done = 'Заявка получена. Свяжемся по указанному контакту.'
     else:
-        head = ('<h2>Откликнуться на вакансию</h2><p class="lead">Оставьте контакт. Если удобно, расскажите, с какими видами отделки или техникой вы работали. Резюме можно приложить.</p>')
-        fields = f'''<input type="hidden" name="topic" value="vakansiya">
-      <input type="hidden" name="vacancy" value="{E(vacancy)}">
+        head = ('<h2>Откликнуться на вакансию</h2><p class="lead">Оставьте контакты и коротко расскажите о своём опыте. Резюме можно приложить.</p>')
+        fields = f'''<input type="hidden" name="vacancy" value="{E(vacancy)}">
       <p class="full vac">Вакансия: <b>{E(vacancy)}</b></p>
       <label class="full">Имя<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><small class="ferr" id="e-name" hidden></small></label>
       {contact}
-      <label class="full">Коротко о вашем опыте<textarea id="f-message" name="message" rows="4"></textarea></label>
-      <div class="full ffile"><label for="f-file">Резюме</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>'''+CROSS+'''</button></div><small class="fhint" id="h-file">Один файл PDF или DOCX, до 10 МБ. По желанию.</small><small class="ferr" id="e-file" hidden></small></div>'''
+      <label class="full">Опыт работы<textarea id="f-message" name="message" rows="4"></textarea></label>
+      <div class="full ffile"><label for="f-file">Резюме</label><div class="fpickrow"><input class="vh" id="f-file" name="file" type="file" accept=".pdf,.docx" data-ext="pdf,docx" aria-describedby="h-file e-file"><label for="f-file" class="btn ghost fpick">Выбрать файл</label><span class="fname" id="n-file" aria-live="polite">Файл не выбран</span><button type="button" class="fclear" id="x-file" aria-label="Убрать файл" hidden>'''+CROSS+'''</button></div><small class="fhint" id="h-file">PDF или DOCX, до 10 МБ</small><small class="ferr" id="e-file" hidden></small></div>'''
         button = '<button class="btn" type="submit">Отправить отклик</button>'
-        done = 'Отклик получен. Свяжемся с вами по указанному контакту.'
-        extra = '<p><a class="more back" href="kariera.html">' + ARR + 'Все вакансии</a></p>'
+        done = 'Отклик получен. Свяжемся по указанному контакту.'
     return f'''
 <section class="band dark" id="zayavka"><div class="wrap"><div class="split top">
-  <div>{head}{extra}</div>
+  <div>{head}</div>
   <div class="plate ink formbox">
     <form id="lead" data-form="{kind}" novalidate>
       {fields}
@@ -317,13 +271,13 @@ def footer():
     card = '<a href="%s" download>Карточка предприятия</a>' % E(CARD_FILE) if CARD_FILE else '<a href="#" hidden data-wait="card">Карточка предприятия</a>'
     return f'''<footer><div class="wrap">
   <div class="fcol">
-    <a class="logo" href="index.html"><img src="brand/ice-blue-s-podpisyu-dlya-temnogo-fona.svg" alt="Робофрейм, роботизированный строительный подрядчик" width="283" height="37"></a>
-    <p class="ftag">Робофрейм — роботизированный строительный подрядчик. Москва и Московская область.</p>
+    <a class="logo" href="index.html"><img src="brand/ice-blue-gorizontalnyi-dlya-temnogo-fona.svg" alt="Робофрейм" width="283" height="30"></a>
+    <p class="ftag">Промышленная робототехника в строительстве</p>
     <div class="fcontacts">{sales_contacts()}</div>
   </div>
   <nav aria-label="Меню в подвале">{''.join('<a href="%s">%s</a>' % (h, n) for _, h, n in NAV)}<a href="o-kompanii.html#kontakty">Контакты</a></nav>
   <div class="req">
-    <span>ООО «{t(c['name'], 'НАЗВАНИЕ')}». ИНН {t(c['inn'], 'ИНН')}, ОГРН {t(c['ogrn'], 'ОГРН')}.</span>
+    <span>ООО «{t(c['name'], 'НАЗВАНИЕ')}». ИНН {t(c['inn'], 'ИНН')}. ОГРН {t(c['ogrn'], 'ОГРН')}.</span>
     <span class="flinks">{card}<a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a></span>
     <span>© {YEAR}</span>
   </div>
@@ -337,9 +291,9 @@ def page_html(p, body):
     nav += '\n      <a href="o-kompanii.html#kontakty">Контакты</a>'
     form = form_html(p['form'], p.get('vacancy', '')) if p.get('form') else ''
     if p.get('form') == 'lead':
-        cta = '<button class="btn" type="button" data-scroll="zayavka" data-topic="raschet">Запросить расчёт</button>'
+        cta = '<a class="btn" href="#zayavka" data-scroll="zayavka">Обсудить объект</a>'
     else:
-        cta = '<a class="btn" href="vidy-rabot.html#zayavka">Запросить расчёт</a>'
+        cta = '<a class="btn" href="vidy-rabot.html#zayavka">Обсудить объект</a>'
     return f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -362,8 +316,6 @@ def page_html(p, body):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/exo2-400-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<script>/* пока заголовки не готовы к появлению, они скрыты; если скрипт не сработает, через 2 с всё видно */
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){{document.documentElement.classList.add('mo');setTimeout(function(){{document.documentElement.classList.remove('mo')}},2000)}}</script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -731,12 +683,35 @@ nav a{transition:border-color .2s}
 html.gl3d .hero.home .stage-gl::after{background:linear-gradient(90deg,rgba(10,20,29,.94) 0,rgba(10,20,29,.86) 38%,rgba(10,20,29,0) 62%)}
 html.gl3d .hero.home .htext .lead{max-width:31rem}
 @media (max-width:36rem){#otchet .doc .tbl table{min-width:0;font-size:.85rem}#otchet .doc td,#otchet .doc th{padding-inline:.75rem .25rem}#otchet .doc th{font-size:.62rem;letter-spacing:.04em}.doc .docnote{padding-inline:1rem}.dochead{padding-inline:1rem}}
+
+/* ---- ТЗ от 6 декабря 2026 ---- */
+:target,[id]{scroll-margin-top:6rem}
+h1,h2,h3{overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual}
+h1[style]{hyphens:manual!important}
+.split>h2{flex:1 1 22rem}
+.split>.pline{flex:1 1 28rem}
+@media (max-width:30rem){h1{font-size:clamp(1.9rem,8.4vw,2.4rem)}}
+.hero:not(.home) h1{font-size:clamp(2.2rem,4.6vw,3.75rem)}
+.contact a{overflow-wrap:anywhere}
+@media (max-width:30rem){.hero h1,.hero:not(.home) h1{font-size:clamp(1.75rem,8vw,2.3rem)}}
+html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
+.art.reel{flex:0 1 20rem;max-width:22rem;margin-inline:auto}
+.art.reel .frame{aspect-ratio:auto}
+.art.reel .frame>div{background:#07101A}
+.art.reel video{display:block;width:100%;height:auto;aspect-ratio:464/848;object-fit:cover;background:#07101A}
+.hero.home .split{justify-content:space-between}
+.hero.home .htext{max-width:40rem}
+.split>.pline:has(+.art.reel){flex:1 1 24rem}
+.works>div{scroll-margin-top:7rem}
+.works h3{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.works p{color:var(--steel)}
+@media (max-width:44rem){.art.reel{max-width:18rem}}
 """
 
 
 def src(name):
     t = open(os.path.join(SRC, name), encoding='utf-8').read()
-    t = t.replace('{{REPORT}}', REPORT).replace('{{ARR}}', ARR).replace('{{CHK}}', CHK)
+    t = t.replace('{{ARR}}', ARR).replace('{{CHK}}', CHK)
     t = re.sub(r'(<h1) style="max-width:\d+rem;hyphens:auto"', r'\1 style="hyphens:auto"', t)
     return re.sub(r'(<h1) style="max-width:\d+rem"', r'\1', t)
 
@@ -752,25 +727,25 @@ def main():
 
     pages = [
         (dict(file='index.html', nav='index',
-              title='Робофрейм — роботизированные работы на стройке',
-              desc='Роботизированный строительный подрядчик. Шпаклевание, шлифование и окраска стен и потолков в Москве и Московской области. Расчёт работ и пилот.'),
+              title='Робофрейм — работы на стройке с помощью промышленных роботов',
+              desc='Шпаклевание, шлифование и окраска стен и потолков для застройщиков и генподрядчиков. Обсудите объект с Робофреймом.'),
          src('index.html').replace('{{WORK_CARDS}}', '\n'.join(work_card(w) for w in WORKS)).replace('{{RESULT_OR_PROJECTS}}', home_result())),
         (dict(file='vidy-rabot.html', nav='vidy-rabot', form='lead',
-              title='Шпаклевание, шлифование и окраска — Робофрейм',
-              desc='Роботизированная отделка стен и потолков. Состав работ, стоимость и сроки по объекту, приёмка по помещениям и пилот.'),
+              title='Роботизированная отделка стен и потолков — Робофрейм',
+              desc='Виды работ, подходящие участки и запрос по вашему объекту.'),
          src('vidy-rabot.html').replace('{{WORKS}}', '\n'.join(work_block(w, i) for i, w in enumerate(WORKS)))),
         (dict(file='tehnologiya.html', nav='tehnologiya',
-              title='Как робот выполняет отделку — Робофрейм',
-              desc='Как инженеры и операторы настраивают строительного робота, выполняют работы на объекте и проверяют готовую поверхность.'),
+              title='Робот в работе — технология Робофрейма',
+              desc='Как промышленный робот и оператор выполняют работы на стройке. Возможность начать с пробного участка.'),
          src('tehnologiya.html')),
         (dict(file='o-kompanii.html', nav='o-kompanii',
               title='О компании и контакты — Робофрейм',
-              desc='Российская технологическая компания и роботизированный строительный подрядчик. Команда, контакты, реквизиты и запрос документов.'),
+              desc='Российская технологическая компания в строительстве. Команда, контакты и реквизиты.'),
          src('o-kompanii.html').replace('{{CONTACTS}}', contacts_block())),
         (dict(file='politika.html', title='Политика обработки персональных данных — Робофрейм',
               desc='Сведения об обработке персональных данных на сайте Робофрейма и контакты для обращений.'), src('politika.html')),
         (dict(file='soglasie.html', title='Согласие на обработку персональных данных — Робофрейм',
-              desc='Условия обработки данных из запроса на расчёт или пилот и из отклика на вакансию.'), src('soglasie.html')),
+              desc='Условия обработки данных из обращения по объекту и из отклика на вакансию.'), src('soglasie.html')),
         (dict(file='404.html', noindex=True, title='Страница не найдена — Робофрейм',
               desc='Такой страницы нет. Перейдите на главную сайта Робофрейм.'), src('404.html')),
     ]
@@ -778,15 +753,13 @@ def main():
     # карьера: список + страница каждой вакансии
     open_v = [v for v in VACANCIES if v['published']]
     lst = '\n'.join(vacancy_card(v) for v in open_v) if open_v else '      <p class="lead">Сейчас открытых вакансий нет.</p>'
-    pages.append((dict(file='kariera.html', nav='kariera', title='Работа со строительными роботами — Робофрейм',
-                       desc='Вакансии для работы со строительными роботами на объектах Москвы и Московской области.'),
+    pages.append((dict(file='kariera.html', nav='kariera', title='Карьера — Робофрейм',
+                       desc='Вакансии для специалистов по внутренней отделке и работе с промышленными роботами.'),
                   f'''  <section class="band night hero"><div class="wrap">
-    <h1>Работа с промышленными роботами на стройке</h1>
-    <p class="lead">Мы выполняем внутреннюю отделку на реальных объектах. В работе с роботом важны и техника, и профессиональное понимание поверхности. Оператор настраивает машину на помещение, ведёт обработку и проверяет результат вместе с командой.</p>
+    <h1>Карьера</h1>
   </div></section>
 
   <section class="band light"><div class="wrap">
-    <h2>{'Открытая вакансия' if len(open_v) == 1 else 'Открытые вакансии'}</h2>
     <!-- ВАКАНСИЯ: строка в списке, у каждой своя страница -->
     <div class="rows">
 {lst}
@@ -795,8 +768,8 @@ def main():
 '''))
     for v in open_v:
         pages.append((dict(file='vakansiya-%s.html' % v['slug'], nav='kariera', form='vacancy', vacancy=v['title'],
-                           title='%s — вакансия Робофрейма' % v['title'],
-                           desc='Полная занятость для специалиста по внутренней отделке. Работа на объектах и обучение управлению строительным роботом.'), vacancy_page(v)))
+                           title='%s — Робофрейм' % v['title'],
+                           desc='Задачи, требования и условия работы оператора строительного робота.'), vacancy_page(v)))
 
     # проекты: список и страницы; неопубликованные собираются как шаблон без ссылок на них
     if HAS_PROJECTS:

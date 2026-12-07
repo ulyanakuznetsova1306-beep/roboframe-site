@@ -1,85 +1,29 @@
   <section class="band night hero home">
-    <div class="stage-gl" aria-hidden="true"><canvas></canvas></div>
-    <div class="stage-hud" aria-hidden="true"><span>Проход <b id="gl-n">1</b> из 8</span><span class="bar"><i id="gl-b"></i></span><span>Окрашено <b id="gl-p">0</b>%</span><small>Пример траектории инструмента. Границы обработки определяют по месту</small></div>
     <div class="wrap">
       <div class="split">
         <div class="htext">
-          <h1>Роботизируем работы на стройке</h1>
-          <p class="lead">Выполняем внутреннюю отделку промышленными роботами под управлением нашей инженерно-операторской команды. Шпаклюем, шлифуем и окрашиваем стены и потолки. Отвечаем за согласованный объём, качество и сроки по договору подряда.</p>
-          <p class="aud">Для застройщиков и генподрядчиков в Москве и Московской области.</p>
-          <div class="row"><a class="btn" href="vidy-rabot.html#zayavka">Запросить расчёт</a><a class="btn ghost" href="tehnologiya.html">Как работает технология</a></div>
+          <h1>Выполняем строительные работы с помощью промышленных роботов</h1>
+          <p class="lead">Шпаклюем, шлифуем и окрашиваем стены и потолки на объектах застройщиков и генподрядчиков. Выходим на площадку со своей техникой и командой.</p>
+          <div class="row"><a class="btn" href="vidy-rabot.html#zayavka">Обсудить объект</a></div>
         </div>
-        <figure class="art">
-          <!-- Когда появится реальное фото или видео: убрать hidden у блока ниже и удалить схему.
-               Видео ставить с обложкой и ручным запуском: <video controls preload="none" poster="..."> -->
-          <div hidden data-wait="video"><span class="lab">[ФОТО ИЛИ ВИДЕО С ОБЪЕКТА]</span></div>
+        <figure class="art reel">
+          <!-- Видео с обложкой и ручным запуском. Заменить, когда будет съёмка лучшего качества -->
           <div class="frame"><div>
-            <svg class="pass" viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Схема: робот проходит стену полосами от пола до потолка">
-              <defs><mask id="wallmask"><rect x="40" y="70" width="480" height="270" fill="#fff"/><rect x="118" y="186" width="74" height="154" fill="#000"/><rect x="330" y="140" width="112" height="108" fill="#000"/></mask></defs>
-              <g fill="none" stroke="#2C4759" stroke-width="1">
-                <path d="M40 44H520M40 36V52M520 36V52M34 50L46 38M514 50L526 38M280 40V48"/>
-                <path d="M544 70V340M536 70H552M536 340H552M538 76L550 64M538 346L550 334"/>
-                <path d="M40 340V376M280 340V376M520 340V376" stroke-dasharray="3 4"/>
-                <circle cx="40" cy="390" r="13"/><circle cx="280" cy="390" r="13"/><circle cx="520" cy="390" r="13"/>
-              </g>
-              <g fill="#7F9BAD" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="40" y="394.5">А</text><text x="280" y="394.5">Б</text><text x="520" y="394.5">В</text></g>
-              <g mask="url(#wallmask)">
-                <path class="lanes" pathLength="1" d="M64 384V26H112V384H160V26H208V384H256V26H304V384H352V26H400V384H448V26H496V384" fill="none" stroke="#78CDEE" stroke-width="46"/>
-                <path class="pfront" pathLength="1" d="M64 384V26H112V384H160V26H208V384H256V26H304V384H352V26H400V384H448V26H496V384" fill="none" stroke="#fff" stroke-width="46"/>
-              </g>
-              <g fill="none" stroke="#A6BCCB" stroke-width="1.5">
-                <rect x="40" y="70" width="480" height="270"/>
-                <rect x="118" y="186" width="74" height="154"/><rect x="330" y="140" width="112" height="108"/>
-                <path d="M4 340H556" stroke-width="2.5"/>
-              </g>
-              <g fill="none" stroke="#2C4759" stroke-width="1"><path d="M118 186L192 340M330 140L442 248M442 140L330 248M386 140V248"/></g>
-            </svg>
+            <video controls preload="none" playsinline poster="assets/video/robot.jpg" width="464" height="848" aria-label="Робот Робофрейма шлифует стену, оператор следит за работой с планшета">
+              <source src="assets/video/robot.mp4" type="video/mp4">
+            </video>
           </div></div>
-          <div class="readout" aria-hidden="true"><span>Проход <b id="pass-n">10</b> из 10</span><span class="bar"><i id="pass-b"></i></span><span class="pc"><b id="pass-p">100</b>%</span></div>
-          <figcaption>Схема: робот проходит стену полосами от пола до потолка</figcaption>
+          <figcaption>Робот Робофрейма шлифует стену. Оператор следит за работой с планшета</figcaption>
         </figure>
       </div>
     </div>
-    <script type="module" src="assets/stage.js"></script>
   </section>
 
-
-  <section class="band dark"><div class="wrap"><div class="split top">
-    <h2>Заказчик принимает готовый участок</h2>
-    <div class="pline">
-      <p class="lead">Вы передаёте нам фронт работ и требования к поверхности. Мы доставляем оборудование, настраиваем его под помещения и материал, выполняем работу и предъявляем согласованный объём к приёмке. У вашего проекта один ответственный от Робофрейма.</p>
-      <p>До выхода на объект согласуем, какие поверхности обработает робот, где понадобится ручная доводка и в какой последовательности сдаём помещения.</p>
-    </div>
-  </div></div></section>
-
   <section class="band light"><div class="wrap">
-    <div class="split top">
-      <div><h2>Виды работ</h2><p><a class="more" href="vidy-rabot.html">Посмотреть состав работ{{ARR}}</a></p></div>
-      <div class="rows">
+    <div class="rows">
 {{WORK_CARDS}}
-      </div>
     </div>
+    <p><a class="more" href="tehnologiya.html">Как работает технология{{ARR}}</a></p>
   </div></section>
 
 {{RESULT_OR_PROJECTS}}
-
-  <section class="band stone"><div class="wrap">
-    <div class="head"><div><h2>Объём виден по каждому помещению</h2><p class="lead">Показываем, на каких поверхностях выполнена каждая операция и сколько квадратных метров предъявляем. Сверяем качество с согласованным образцом или требованиями проекта. Для коммерческих работ фиксируем принятый объём в согласованных документах.</p></div><a class="more" href="vidy-rabot.html#otchet">Посмотреть образец ведомости{{ARR}}</a></div>
-  </div></section>
-
-  <section class="band dark"><div class="wrap">
-    <div class="head"><h2>Как мы работаем</h2><a class="more" href="vidy-rabot.html#etapy">Этапы подробно{{ARR}}</a></div>
-    <ol class="tl">
-      <li><h3>Оцениваем объект</h3><p>Смотрим план, ведомость и фотографии. Уточняем готовность поверхностей и зоны обработки.</p></li>
-      <li><h3>Готовим выход на участок</h3><p>Согласуем график, материалы и доступ. Доставляем технику и проверяем настройки на месте.</p></li>
-      <li><h3>Выполняем работы</h3><p>Оператор ведёт робота, команда проверяет качество и выполняет согласованную ручную доводку.</p></li>
-      <li><h3>Сдаём помещения</h3><p>Вместе осматриваем поверхности и фиксируем принятый объём.</p></li>
-    </ol>
-  </div></section>
-
-  <section class="band light"><div class="wrap">
-    <div class="plate cta">
-      <div><h2>Проверьте технологию на своём объекте</h2><p>Выберите типовое помещение или участок с характерными примыканиями. На пилоте сможем проверить качество покрытия, замерить объём и время полного цикла. По итогам обсудим состав и сроки работ на основном фронте. <a class="more" href="vidy-rabot.html#pilot">Условия пилота{{ARR}}</a></p></div>
-      <a class="btn ink" href="vidy-rabot.html?tema=pilot#zayavka">Предложить участок для пилота</a>
-    </div>
-  </div></section>

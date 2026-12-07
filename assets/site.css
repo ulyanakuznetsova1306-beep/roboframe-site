@@ -541,3 +541,26 @@ nav a{transition:border-color .2s}
 html.gl3d .hero.home .stage-gl::after{background:linear-gradient(90deg,rgba(10,20,29,.94) 0,rgba(10,20,29,.86) 38%,rgba(10,20,29,0) 62%)}
 html.gl3d .hero.home .htext .lead{max-width:31rem}
 @media (max-width:36rem){#otchet .doc .tbl table{min-width:0;font-size:.85rem}#otchet .doc td,#otchet .doc th{padding-inline:.75rem .25rem}#otchet .doc th{font-size:.62rem;letter-spacing:.04em}.doc .docnote{padding-inline:1rem}.dochead{padding-inline:1rem}}
+
+/* ---- ТЗ от 6 декабря 2026 ---- */
+:target,[id]{scroll-margin-top:6rem}
+h1,h2,h3{overflow-wrap:normal;-webkit-hyphens:manual;hyphens:manual}
+h1[style]{hyphens:manual!important}
+.split>h2{flex:1 1 22rem}
+.split>.pline{flex:1 1 28rem}
+@media (max-width:30rem){h1{font-size:clamp(1.9rem,8.4vw,2.4rem)}}
+.hero:not(.home) h1{font-size:clamp(2.2rem,4.6vw,3.75rem)}
+.contact a{overflow-wrap:anywhere}
+@media (max-width:30rem){.hero h1,.hero:not(.home) h1{font-size:clamp(1.75rem,8vw,2.3rem)}}
+html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
+.art.reel{flex:0 1 20rem;max-width:22rem;margin-inline:auto}
+.art.reel .frame{aspect-ratio:auto}
+.art.reel .frame>div{background:#07101A}
+.art.reel video{display:block;width:100%;height:auto;aspect-ratio:464/848;object-fit:cover;background:#07101A}
+.hero.home .split{justify-content:space-between}
+.hero.home .htext{max-width:40rem}
+.split>.pline:has(+.art.reel){flex:1 1 24rem}
+.works>div{scroll-margin-top:7rem}
+.works h3{font-size:clamp(1.5rem,2.4vw,1.9rem)}
+.works p{color:var(--steel)}
+@media (max-width:44rem){.art.reel{max-width:18rem}}
