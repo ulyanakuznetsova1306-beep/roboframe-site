@@ -140,12 +140,30 @@ def work_card(w):
             % (w['slug'], E(w['name']), E(w['rate']), ARR))
 
 
+PLAY = '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
+
+
+def work_tile(w, i):
+    if w['video']:
+        media = '<img src="%s.jpg" alt="" loading="lazy">%s' % (E(w['video'][:-4]), PLAY)
+    else:
+        media = '%s<span class="soon">Видео скоро</span>' % PLAY
+    return (f'''      <a class="wtile" href="{w['slug']}.html">
+        <span class="wmedia">{media}</span>
+        <span class="wbody"><span class="wnum">{i+1:02d}</span><b>{E(w['name'])}</b><span class="wrate">{E(w['rate'])}</span><span class="wgo">Смотреть, как работает робот{ARR}</span></span>
+      </a>''')
+
+
+def work_tiles():
+    return '    <div class="wtiles">\n%s\n    </div>' % '\n'.join(work_tile(w, i) for i, w in enumerate(WORKS))
+
+
 def work_page(w):
     if w['video']:
         media = ('<video controls preload="none" playsinline poster="%s.jpg" width="464" height="848" aria-label="%s: робот в работе">'
                  '<source src="%s" type="video/mp4"></video>' % (E(w['video'][:-4]), E(w['name']), E(w['video'])))
     else:
-        media = '<div class="vsoon">Видео скоро</div>'
+        media = '<div class="vsoon wmedia">%s<span class="soon">Видео скоро</span></div>' % PLAY
     return f'''  <section class="band night hero"><div class="wrap">
     <p class="lab"><a href="vidy-rabot.html">Виды работ</a></p>
     <h1>{E(w['name'])}</h1>
@@ -751,9 +769,25 @@ html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
 .works p{color:var(--steel)}
 @media (max-width:44rem){.art.reel{max-width:18rem}}
 .rate{font-family:var(--sans);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;margin:0 0 1rem;color:var(--graphite)}
-.vsoon{display:flex;align-items:center;justify-content:center;aspect-ratio:464/848;background:var(--ink2);color:var(--mute);font-family:var(--mono);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.vsoon{display:flex;align-items:center;justify-content:center;aspect-ratio:464/848!important;background:var(--ink2);color:var(--mute);font-family:var(--mono);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
 .hero .lab a{color:var(--mute);text-decoration:none}.hero .lab a:hover{color:var(--signal)}
 .prep{list-style:none;margin:0;padding:0}.prep li{position:relative;padding:0 0 1rem 1.6rem;font-size:1.05rem;line-height:1.55;color:var(--steel)}.prep li:before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:2px;background:var(--signal)}
+.wtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media (max-width:56rem){.wtiles{grid-template-columns:1fr}}
+.wtile{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);clip-path:polygon(1rem 0,100% 0,100% calc(100% - 1rem),calc(100% - 1rem) 100%,0 100%,0 1rem);transition:transform .25s}
+.wtile:hover{transform:translateY(-4px)}
+.wmedia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;aspect-ratio:4/3;background:var(--ink2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:2rem 2rem;overflow:hidden}
+.wmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wmedia .play{position:relative;width:3.5rem;height:3.5rem;padding:.9rem;background:var(--signal);color:var(--graphite);clip-path:polygon(.6rem 0,100% 0,100% calc(100% - .6rem),calc(100% - .6rem) 100%,0 100%,0 .6rem);transition:transform .25s}
+.wtile:hover .play{transform:scale(1.08)}
+.wmedia .soon{position:relative;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.wbody{display:flex;flex-direction:column;gap:.35rem;padding:1.4rem 1.5rem 1.6rem}
+.wnum{font-family:var(--mono);font-size:.8rem;color:var(--steel)}
+.wbody b{font-size:1.6rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.wrate{font-size:1.05rem;font-weight:600;color:#235F77}
+.wgo{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.95rem;font-weight:600}
+.wgo .arr,.wgo svg{width:1rem;height:1rem}
+.secthead{margin-bottom:2rem}.secthead p{color:var(--steel);max-width:40rem;margin-top:.6rem}
 """
 
 
@@ -777,11 +811,11 @@ def main():
         (dict(file='index.html', nav='index',
               title='Робофрейм — работы на стройке с помощью промышленных роботов',
               desc='Шпаклевание, шлифование и окраска стен и потолков с помощью промышленных роботов. Обсудите объект с Робофреймом.'),
-         src('index.html').replace('{{WORK_CARDS}}', '\n'.join(work_card(w) for w in WORKS)).replace('{{RESULT_OR_PROJECTS}}', home_result())),
+         src('index.html').replace('{{WORK_CARDS}}', work_tiles()).replace('{{RESULT_OR_PROJECTS}}', home_result())),
         (dict(file='vidy-rabot.html', nav='vidy-rabot', form='lead',
               title='Роботизированная отделка стен и потолков — Робофрейм',
               desc='Виды работ, подходящие участки и запрос по вашему объекту.'),
-         src('vidy-rabot.html').replace('{{WORKS}}', '\n'.join(work_card(w) for w in WORKS))),
+         src('vidy-rabot.html').replace('{{WORKS}}', work_tiles())),
     ] + [
         (dict(file='%s.html' % w['slug'], nav='vidy-rabot', form='lead',
               title='%s стен и потолков роботом — Робофрейм' % w['name'],
