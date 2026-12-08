@@ -136,8 +136,8 @@ def contacts_block():
 
 # ---------- повторяемые блоки ----------
 def work_card(w):
-    return ('        <a class="rowlink" href="%s.html"><span><b>%s</b></span>%s</a>'
-            % (w['slug'], E(w['name']), ARR))
+    return ('        <a class="rowlink" href="%s.html"><span><b>%s</b><span class="meta">%s</span></span>%s</a>'
+            % (w['slug'], E(w['name']), E(w['rate']), ARR))
 
 
 def work_page(w):
