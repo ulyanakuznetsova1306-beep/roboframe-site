@@ -20,6 +20,9 @@ E = html.escape
 # ====================== НАСТРОЙКИ ======================
 SITE_URL = 'https://ulyanakuznetsova1306-beep.github.io/roboframe-site'  # заменить на домен компании
 INDEXABLE = False    # True = открыть сайт поисковикам
+# False = вместо форм стоят телефон и почта, ссылки на политику и согласие скрыты.
+# Включить, когда подключим приём заявок на хостинге и юрист утвердит тексты.
+FORMS_ON = False
 YEAR = '2026'
 
 # Контакты отдела продаж. Пусто = на сайте стоит заметная заглушка.
@@ -222,6 +225,8 @@ def home_result():
 
 # ---------- формы ----------
 def form_html(kind, vacancy=''):
+    if not FORMS_ON:
+        return contact_section(kind)
     agree, anchor = ('по моему обращению', 'obekt') if kind == 'lead' else ('для рассмотрения отклика', 'otklik')
     consent = ('<div class="full check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">'
                '<span><label for="f-consent" class="inl">Даю</label> <a href="soglasie.html#%s">согласие на обработку персональных данных</a> %s.</span>'
@@ -265,9 +270,28 @@ def form_html(kind, vacancy=''):
 '''
 
 
+def contact_section(kind):
+    if kind == 'lead':
+        head = ('<h2>Обсудить объект</h2><p class="lead">Позвоните или напишите. Расскажите, где находится объект, какие работы нужны и когда будет готов участок.</p>')
+    else:
+        head = ('<h2>Откликнуться на вакансию</h2><p class="lead">Позвоните или пришлите резюме на почту. Коротко расскажите о своём опыте.</p>')
+    return f'''
+<section class="band dark" id="zayavka"><div class="wrap"><div class="split top">
+  <div>{head}</div>
+  <div class="plate ink formbox">
+    <p class="lab">Телефон</p>
+    <p class="contact"><a href="tel:{tel(SALES_PHONE)}">{E(SALES_PHONE)}</a></p>
+    <p class="lab">Электронная почта</p>
+    <p class="contact"><a href="mailto:{E(SALES_EMAIL)}">{E(SALES_EMAIL)}</a></p>
+  </div>
+</div></div></section>
+'''
+
+
 def footer():
     c = COMPANY
     t = lambda v, ph: E(v) if v else '<span class="todo">[%s]</span>' % ph
+    legal = '<a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a>' if FORMS_ON else ''
     card = '<a href="%s" download>Карточка предприятия</a>' % E(CARD_FILE) if CARD_FILE else '<a href="#" hidden data-wait="card">Карточка предприятия</a>'
     return f'''<footer><div class="wrap">
   <div class="fcol">
@@ -278,7 +302,7 @@ def footer():
   <nav aria-label="Меню в подвале">{''.join('<a href="%s">%s</a>' % (h, n) for _, h, n in NAV)}<a href="o-kompanii.html#kontakty">Контакты</a></nav>
   <div class="req">
     <span>ООО «{t(c['name'], 'НАЗВАНИЕ')}». ИНН {t(c['inn'], 'ИНН')}. ОГРН {t(c['ogrn'], 'ОГРН')}.</span>
-    <span class="flinks">{card}<a href="politika.html">Политика обработки персональных данных</a><a href="soglasie.html">Согласие на обработку персональных данных</a></span>
+    <span class="flinks">{card}{legal}</span>
     <span>© {YEAR}</span>
   </div>
 </div></footer>'''
