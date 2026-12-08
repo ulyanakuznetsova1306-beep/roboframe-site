@@ -27,7 +27,7 @@ YEAR = '2026'
 
 # Контакты отдела продаж. Пусто = на сайте стоит заметная заглушка.
 SALES_PHONE = '+7 (916) 332-33-46'
-SALES_EMAIL = 'roboframecompany@gmail.com'
+SALES_EMAIL = 'info@roboframe.ru'
 # Реквизиты. Пусто = заметная заглушка.
 COMPANY = dict(name='РОБОФРЕЙМ', inn='9701333445', kpp='770101001', ogrn='1267700345747',
                address='105082, г. Москва, вн. тер. г. муниципальный округ Басманный, пл. Спартаковская, д. 14, стр. 3, помещ. 3Н')
@@ -39,12 +39,13 @@ TEST_RESULT = dict(photo='', caption='[Что на фото: операция, �
 # ====================== ВИДЫ РАБОТ ======================
 # Поля: slug (якорь на «Видах работ»), name, short (одна фраза в карточке), old (старые якоря)
 WORKS = [
-    dict(slug='shpaklevanie', name='Шпаклевание',
-         short='Наносим и выравниваем слой на подготовленном основании под согласованную отделку.'),
-    dict(slug='shlifovanie', name='Шлифование',
-         short='Обрабатываем высохшую шпаклёвку. Проверяем плоскости, переходы и примыкания перед следующим этапом.'),
-    dict(slug='okraska', name='Окраска', old=['okraska-sten'],
-         short='Наносим краску в согласованное число слоёв. Осматриваем высохшее покрытие и примыкания перед сдачей.'),
+    # rate — производительность; video — путь к видео (пусто = рамка «Видео скоро»); about — что происходит на видео
+    dict(slug='shpaklevanie', name='Шпаклевание', rate='до 100 м² в час', video='',
+         about='Робот наносит шпаклёвку на стену и выравнивает слой. Оператор задаёт участок обработки и следит за проходом.'),
+    dict(slug='shlifovanie', name='Шлифование', rate='до 150 м² в час', video='',
+         about='Робот шлифует высохшую шпаклёвку, проходя стену полосами. Оператор задаёт участок и проверяет поверхность.'),
+    dict(slug='okraska', name='Окраска', rate='до 200 м² в час', video='',
+         about='Робот наносит краску на стену ровными проходами. Оператор задаёт участок и следит за покрытием.'),
 ]
 
 # ====================== ПРОЕКТЫ ======================
@@ -77,10 +78,10 @@ ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15
 CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'
 CROSS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 
-NAV = [('vidy-rabot', 'vidy-rabot.html', 'Виды работ'), ('tehnologiya', 'tehnologiya.html', 'Технология')]
+NAV = [('o-kompanii', 'o-kompanii.html', 'О компании'), ('vidy-rabot', 'vidy-rabot.html', 'Виды работ'), ('tehnologiya', 'tehnologiya.html', 'Технология')]
 if HAS_PROJECTS:
     NAV.append(('proekty', 'proekty.html', 'Проекты'))
-NAV += [('o-kompanii', 'o-kompanii.html', 'О компании'), ('kariera', 'kariera.html', 'Карьера')]
+NAV += [('kariera', 'kariera.html', 'Карьера')]
 
 
 def is_ph(v):
@@ -135,13 +136,32 @@ def contacts_block():
 
 # ---------- повторяемые блоки ----------
 def work_card(w):
-    return ('        <a class="rowlink" href="vidy-rabot.html#%s"><span><b>%s</b><span class="rs">%s</span></span>%s</a>'
-            % (w['slug'], E(w['name']), E(w['short']), ARR))
+    return ('        <a class="rowlink" href="%s.html"><span><b>%s</b></span>%s</a>'
+            % (w['slug'], E(w['name']), ARR))
 
 
-def work_block(w, i):
-    old = ''.join('<span id="%s"></span>' % o for o in w.get('old', []))
-    return '      <div id="%s" class="work">%s<h3>%s</h3><p>%s</p></div>' % (w['slug'], old, E(w['name']), E(w['short']))
+def work_page(w):
+    if w['video']:
+        media = ('<video controls preload="none" playsinline poster="%s.jpg" width="464" height="848" aria-label="%s: робот в работе">'
+                 '<source src="%s" type="video/mp4"></video>' % (E(w['video'][:-4]), E(w['name']), E(w['video'])))
+    else:
+        media = '<div class="vsoon">Видео скоро</div>'
+    return f'''  <section class="band night hero"><div class="wrap">
+    <p class="lab"><a href="vidy-rabot.html">Виды работ</a></p>
+    <h1>{E(w['name'])}</h1>
+  </div></section>
+
+  <section class="band light"><div class="wrap"><div class="split top">
+    <div class="pline">
+      <p class="rate">{E(w['rate'])}</p>
+      <p class="lead">{E(w['about'])}</p>
+      <div class="row"><a class="btn ink" href="#zayavka" data-scroll="zayavka">Обсудить объект</a></div>
+    </div>
+    <figure class="art reel">
+      <div class="frame"><div>{media}</div></div>
+    </figure>
+  </div></div></section>
+'''
 
 
 def project_card(p):
@@ -730,6 +750,10 @@ html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
 .works h3{font-size:clamp(1.5rem,2.4vw,1.9rem)}
 .works p{color:var(--steel)}
 @media (max-width:44rem){.art.reel{max-width:18rem}}
+.rate{font-family:var(--sans);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;margin:0 0 1rem;color:var(--graphite)}
+.vsoon{display:flex;align-items:center;justify-content:center;aspect-ratio:464/848;background:var(--ink2);color:var(--mute);font-family:var(--mono);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+.hero .lab a{color:var(--mute);text-decoration:none}.hero .lab a:hover{color:var(--signal)}
+.prep{list-style:none;margin:0;padding:0}.prep li{position:relative;padding:0 0 1rem 1.6rem;font-size:1.05rem;line-height:1.55;color:var(--steel)}.prep li:before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:2px;background:var(--signal)}
 """
 
 
@@ -752,12 +776,18 @@ def main():
     pages = [
         (dict(file='index.html', nav='index',
               title='Робофрейм — работы на стройке с помощью промышленных роботов',
-              desc='Шпаклевание, шлифование и окраска стен и потолков для застройщиков и генподрядчиков. Обсудите объект с Робофреймом.'),
+              desc='Шпаклевание, шлифование и окраска стен и потолков с помощью промышленных роботов. Обсудите объект с Робофреймом.'),
          src('index.html').replace('{{WORK_CARDS}}', '\n'.join(work_card(w) for w in WORKS)).replace('{{RESULT_OR_PROJECTS}}', home_result())),
         (dict(file='vidy-rabot.html', nav='vidy-rabot', form='lead',
               title='Роботизированная отделка стен и потолков — Робофрейм',
               desc='Виды работ, подходящие участки и запрос по вашему объекту.'),
-         src('vidy-rabot.html').replace('{{WORKS}}', '\n'.join(work_block(w, i) for i, w in enumerate(WORKS)))),
+         src('vidy-rabot.html').replace('{{WORKS}}', '\n'.join(work_card(w) for w in WORKS))),
+    ] + [
+        (dict(file='%s.html' % w['slug'], nav='vidy-rabot', form='lead',
+              title='%s стен и потолков роботом — Робофрейм' % w['name'],
+              desc='%s с помощью промышленного робота: %s.' % (w['name'], w['rate'])), work_page(w))
+        for w in WORKS
+    ] + [
         (dict(file='tehnologiya.html', nav='tehnologiya',
               title='Робот в работе — технология Робофрейма',
               desc='Как промышленный робот и оператор выполняют работы на стройке. Возможность начать с пробного участка.'),
