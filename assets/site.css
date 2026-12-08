@@ -583,4 +583,5 @@ html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
 .wrate{font-size:1.05rem;font-weight:600;color:#235F77}
 .wgo{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.95rem;font-weight:600}
 .wgo .arr,.wgo svg{width:1rem;height:1rem}
+.wnext{margin-top:1.5rem}
 .secthead{margin-bottom:2rem}.secthead p{color:var(--steel);max-width:40rem;margin-top:.6rem}

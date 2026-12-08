@@ -40,9 +40,9 @@ TEST_RESULT = dict(photo='', caption='[Что на фото: операция, �
 # Поля: slug (якорь на «Видах работ»), name, short (одна фраза в карточке), old (старые якоря)
 WORKS = [
     # rate — производительность; video — путь к видео (пусто = рамка «Видео скоро»); about — что происходит на видео
-    dict(slug='shpaklevanie', name='Шпаклевание', rate='до 100 м² в час', video='',
+    dict(slug='shpaklevanie', name='Шпаклёвка', rate='до 100 м² в час', video='',
          about='Робот наносит шпаклёвку на стену и выравнивает слой. Оператор задаёт участок обработки и следит за проходом.'),
-    dict(slug='shlifovanie', name='Шлифование', rate='до 150 м² в час', video='',
+    dict(slug='shlifovanie', name='Шлифовка', rate='до 150 м² в час', video='',
          about='Робот шлифует высохшую шпаклёвку, проходя стену полосами. Оператор задаёт участок и проверяет поверхность.'),
     dict(slug='okraska', name='Окраска', rate='до 200 м² в час', video='',
          about='Робот наносит краску на стену ровными проходами. Оператор задаёт участок и следит за покрытием.'),
@@ -78,7 +78,7 @@ ARR = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15
 CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>'
 CROSS = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 
-NAV = [('o-kompanii', 'o-kompanii.html', 'О компании'), ('vidy-rabot', 'vidy-rabot.html', 'Виды работ'), ('tehnologiya', 'tehnologiya.html', 'Технология')]
+NAV = [('o-kompanii', 'o-kompanii.html', 'О компании и контакты'), ('vidy-rabot', 'vidy-rabot.html', 'Виды работ')]
 if HAS_PROJECTS:
     NAV.append(('proekty', 'proekty.html', 'Проекты'))
 NAV += [('kariera', 'kariera.html', 'Карьера')]
@@ -159,6 +159,10 @@ def work_tiles():
 
 
 def work_page(w):
+    i = WORKS.index(w)
+    nxt = WORKS[(i + 1) % len(WORKS)]
+    nav_next = ('<a class="more" href="%s.html">Следующий этап: %s%s</a>' % (nxt['slug'], E(nxt['name']), ARR)
+                if i + 1 < len(WORKS) else '<a class="more" href="vidy-rabot.html">Все виды работ%s</a>' % ARR)
     if w['video']:
         media = ('<video controls preload="none" playsinline poster="%s.jpg" width="464" height="848" aria-label="%s: робот в работе">'
                  '<source src="%s" type="video/mp4"></video>' % (E(w['video'][:-4]), E(w['name']), E(w['video'])))
@@ -174,6 +178,7 @@ def work_page(w):
       <p class="rate">{E(w['rate'])}</p>
       <p class="lead">{E(w['about'])}</p>
       <div class="row"><a class="btn ink" href="#zayavka" data-scroll="zayavka">Обсудить объект</a></div>
+      <p class="wnext">{nav_next}</p>
     </div>
     <figure class="art reel">
       <div class="frame"><div>{media}</div></div>
@@ -337,7 +342,7 @@ def footer():
     <p class="ftag">Промышленная робототехника в строительстве</p>
     <div class="fcontacts">{sales_contacts()}</div>
   </div>
-  <nav aria-label="Меню в подвале">{''.join('<a href="%s">%s</a>' % (h, n) for _, h, n in NAV)}<a href="o-kompanii.html#kontakty">Контакты</a></nav>
+  <nav aria-label="Меню в подвале">{''.join('<a href="%s">%s</a>' % (h, n) for _, h, n in NAV)}</nav>
   <div class="req">
     <span>ООО «{t(c['name'], 'НАЗВАНИЕ')}». ИНН {t(c['inn'], 'ИНН')}. ОГРН {t(c['ogrn'], 'ОГРН')}.</span>
     <span class="flinks">{card}{legal}</span>
@@ -350,7 +355,6 @@ def page_html(p, body):
     robots = '' if (INDEXABLE and not p.get('noindex')) else '<meta name="robots" content="noindex, nofollow">\n'
     url = SITE_URL + '/' + ('' if p['file'] == 'index.html' else p['file'])
     nav = '\n'.join('      <a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == p.get('nav') else '', name) for key, href, name in NAV)
-    nav += '\n      <a href="o-kompanii.html#kontakty">Контакты</a>'
     form = form_html(p['form'], p.get('vacancy', '')) if p.get('form') else ''
     if p.get('form') == 'lead':
         cta = '<a class="btn" href="#zayavka" data-scroll="zayavka">Обсудить объект</a>'
@@ -404,8 +408,6 @@ def page_html(p, body):
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/SplitText.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/site.js"></script>
 </body>
@@ -787,6 +789,7 @@ html.mo .hero h1,html.mo .hero .htext>*{visibility:visible}
 .wrate{font-size:1.05rem;font-weight:600;color:#235F77}
 .wgo{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.95rem;font-weight:600}
 .wgo .arr,.wgo svg{width:1rem;height:1rem}
+.wnext{margin-top:1.5rem}
 .secthead{margin-bottom:2rem}.secthead p{color:var(--steel);max-width:40rem;margin-top:.6rem}
 """
 
@@ -813,7 +816,7 @@ def main():
               desc='Шпаклёвка, шлифовка, окраска стен и потолков с помощью промышленных роботов. Обсудите объект с Робофреймом.'),
          src('index.html').replace('{{WORK_CARDS}}', work_tiles()).replace('{{RESULT_OR_PROJECTS}}', home_result())),
         (dict(file='vidy-rabot.html', nav='vidy-rabot', form='lead',
-              title='Роботизированная отделка стен и потолков — Робофрейм',
+              title='Виды работ — Робофрейм',
               desc='Виды работ, подходящие участки и запрос по вашему объекту.'),
          src('vidy-rabot.html').replace('{{WORKS}}', work_tiles())),
     ] + [
@@ -822,10 +825,6 @@ def main():
               desc='%s с помощью промышленного робота: %s.' % (w['name'], w['rate'])), work_page(w))
         for w in WORKS
     ] + [
-        (dict(file='tehnologiya.html', nav='tehnologiya',
-              title='Робот в работе — технология Робофрейма',
-              desc='Как промышленный робот и оператор выполняют работы на стройке. Возможность начать с пробного участка.'),
-         src('tehnologiya.html')),
         (dict(file='o-kompanii.html', nav='o-kompanii',
               title='О компании и контакты — Робофрейм',
               desc='Российская технологическая компания в строительстве. Команда, контакты и реквизиты.'),
@@ -875,17 +874,18 @@ def main():
     </div>
   </div></section>
 '''))
-    for p in PROJECTS:
+    for p in [p for p in PROJECTS if p['published']]:
         pages.append((dict(file='proekt-%s.html' % p['slug'], nav='proekty', noindex=not p['published'],
                            title='%s — проект Робофрейм' % p['title'], desc='%s: %s' % (p['kind'], p['task'])), project_page(p)))
 
     for meta, body in pages:
         open(os.path.join(ROOT, meta['file']), 'w', encoding='utf-8').write(bust(page_html(meta, body)))
 
-    # старый адрес «Застройщикам» ведёт на «Виды работ»
-    open(os.path.join(ROOT, 'zastroyshchikam.html'), 'w', encoding='utf-8').write(
-        '<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=vidy-rabot.html">'
-        '<link rel="canonical" href="vidy-rabot.html"><title>Виды работ — Робофрейм</title></head><body><p><a href="vidy-rabot.html">Виды работ</a></p></body></html>\n')
+    # старые адреса «Застройщикам» и «Технология» ведут на «Виды работ»
+    for old in ('zastroyshchikam.html', 'tehnologiya.html'):
+        open(os.path.join(ROOT, old), 'w', encoding='utf-8').write(
+            '<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=vidy-rabot.html">'
+            '<link rel="canonical" href="vidy-rabot.html"><title>Виды работ — Робофрейм</title></head><body><p><a href="vidy-rabot.html">Виды работ</a></p></body></html>\n')
     robots = ('User-agent: *\nAllow: /\n' if INDEXABLE else
               '# Сайт закрыт от поисковиков до запуска.\n# Чтобы открыть: в tools/build.py поставить INDEXABLE = True и пересобрать.\nUser-agent: *\nDisallow: /\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write(robots)

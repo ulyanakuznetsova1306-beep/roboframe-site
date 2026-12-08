@@ -1,25 +1,13 @@
-/* Движение сайта: плавная прокрутка (Lenis) и анимации при прокрутке (GSAP).
+/* Движение сайта: лёгкие анимации при прокрутке (GSAP). Прокрутка обычная, без инерции.
    Библиотеки лежат в assets/vendor, со сторонних серверов ничего не грузится.
    Если человек просит «уменьшить движение» в настройках системы, анимаций нет, всё видно сразу. */
 (function () {
   'use strict';
   if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   var root = document.documentElement;
   var header = document.querySelector('header');
   var headH = function () { return header ? header.offsetHeight : 0; };
-
-  /* ---------- плавная прокрутка: Lenis едет на часах GSAP, чтобы анимации и прокрутка шли в один кадр ---------- */
-  if (window.Lenis) {
-    var lenis = new Lenis({ autoRaf: false, anchors: { offset: -headH() - 16 }, stopInertiaOnNavigate: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-    window.rfScrollTo = function (el) { lenis.scrollTo(el, { offset: -headH() - 16 }); };
-    /* меню на телефоне открыто: страница под ним не прокручивается */
-    if (header) new MutationObserver(function () { header.classList.contains('open') ? lenis.stop() : lenis.start(); })
-      .observe(header, { attributes: true, attributeFilter: ['class'] });
-  }
 
   var mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', function () {
@@ -27,22 +15,6 @@
 
     /* первый экран показывается сразу, без анимации появления */
     root.classList.remove('mo');
-
-    /* ---------- заголовки разделов: строки поднимаются, когда раздел доезжает до экрана ---------- */
-    gsap.utils.toArray('main .band h2').forEach(function (h) {
-      if (h.closest('.hero, form') || h.getBoundingClientRect().top < innerHeight * 0.9) return;
-      SplitText.create(h, {
-        type: 'lines', mask: 'lines', linesClass: 'ln',
-        onSplit: function (s) {
-          /* после появления заголовок снова обычный текст: строки не застревают в старой ширине */
-          return gsap.from(s.lines, {
-            yPercent: 105, duration: 1, stagger: 0.08, ease: ease,
-            scrollTrigger: { trigger: h, start: 'top 88%', once: true },
-            onComplete: function () { s.revert(); }
-          });
-        }
-      });
-    });
 
     /* ---------- план этажа: помещения закрашиваются полосами снизу вверх по мере прокрутки,
                   как робот проходит стену; строки отчёта получают статус в том же порядке ---------- */
